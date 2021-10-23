@@ -4,9 +4,21 @@
 
 Everyone who runs a flux tower has their favourite, usually unique, home-made convention when it comes to naming variables and the syntax used for units.  Sometimes, they'll even invent a different convention for each tower in a network.  Sometimes, they'll get so carried away with their cleverness that they'll use completely different ways of writing the same unit **within the same data logger program**.
 
-Sadly, such creativity has to be curtailed in the interests of simplicity and time saving.  And such creativity has to firmly suppressed if we are to produce a homogeneous data set across multiple sites while meeting rigous convention standards such as Climate and Forecasting Metadata Conventions.
+Sadly, such creativity has to be curtailed in the interests of simplicity and time saving.  And such creativity has to firmly suppressed if we are to produce a homogeneous data set across multiple sites while meeting rigous convention standards such as Climate and Forecasting Metadata Conventions (CF).
 
 To this end, PyFluxPro imposes rules on variable naming, ways of expressing units and requires some other variable attributes (e.g. long_name and standard_name) to be chosen from controlled vocabularies.  This section describes these rules.
+
+### Variable names, units etc
+
+The tables in this section give the variable name prefixes, units, long_name and standard_name atrributes for variables used in PyFluxPro.  Some rules:
+
+1. Don't use a defined variable name prefix for a different quantity.
+2. Only use the defined units syntax.  This syntax is **UDUNITS** and **CF** compliant.
+3. Only use the defined long_name and standard_name values.
+
+Not all quantities have defined standard names yet.  Those that don't have been left empty in the table.  Don't define your own!  TERN is submitting a list of proposed standard_names for these quantities to the CF Working Group.
+
+Users **must** follow these rules or PyFluxPro simply will not run.  This is required so that the files produced by PyFluxPro are CF compliant.
 
 Table 1: Variable name prefix, units, long_name and standard_name attributes for common variables in PyFluxPro.
 
@@ -56,3 +68,35 @@ Table 1: Variable name prefix, units, long_name and standard_name attributes for
 | time        | days since 1800-01-01 00:00:00.0 | time                                | time                                                  |
 | ustar       | m/s                              | Friction velocity                   |                                                       |
 
+
+
+Table 2: Variable name prefix, units, long_name and standard_name attributes for less common variables in PyFluxPro.
+
+
+
+| Name        | Units    | long_name                                                    |
+| ----------- | -------- | ------------------------------------------------------------ |
+| AGC_IRGA    | 1        | IRGA automatic gain control value                            |
+| Diag_IRGA   | 1        | IRGA diagnostic value                                        |
+| Diag_SONIC  | 1        | Sonic diagnostic value                                       |
+| UxA         | g/m^2/s  | Covariance of Ux and H2O                                     |
+| UxC         | mg/m^2/s | Covariance of Ux and CO2                                     |
+| UxT         | m.degC/s | Covariance of Ux and T                                       |
+| UxUy        | m^2/s^2  | Covariance of Ux and Uy                                      |
+| UxUz        | m^2/s^2  | Covariance of Ux and Uz                                      |
+| Ux_SONIC_Av | m/s      | Longitudinal wind velocity component, sonic coordinates      |
+| Ux_SONIC_Sd | m/s      | Longitudinal wind velocity component, sonic coordinates, standard deviation |
+| Ux_SONIC_Vr | m^2/s^2  | Longitudinal wind velocity component, sonic coordinates, variance |
+| UyA         | g/m^2/s  | Covariance of Uy and H2O                                     |
+| UyC         | mg/m^2/s | Covariance of Uy and CO2                                     |
+| UyT         | m.degC/s | Covariance of Uy and T                                       |
+| UyUz        | m^2/s^2  | Covariance of Uy and Uz                                      |
+| Uy_SONIC_Av | m/s      | Lateral wind velocity component, sonic coordinates           |
+| Uy_SONIC_Sd | m/s      | Lateral wind velocity component, sonic coordinates, standard deviation |
+| Uy_SONIC_Vr | m^2/s^2  | Lateral wind velocity component, sonic coordinates, variance |
+| UzA         | g/m^2/s  | Covariance of Uz and H2O                                     |
+| UzC         | mg/m^2/s | Covariance of Uz and CO2                                     |
+| UzT         | m.degC/s | Covariance of Uz and T                                       |
+| Uz_SONIC_Av | m/s      | Vertical wind velocity component, sonic coordinates          |
+| Uy_SONIC_Sd | m/s      | Lateral wind velocity component, sonic coordinates, standard deviation |
+| Uy_SONIC_Vr | m^2/s^2  | Lateral wind velocity component, sonic coordinates, variance |
