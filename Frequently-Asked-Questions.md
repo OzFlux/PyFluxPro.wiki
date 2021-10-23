@@ -5,7 +5,7 @@ Here are some of the more common questions asked about PyFluxPro and their answe
 1. **What is PyFluxPro?**
    PyFluxPro is a program for the quality control, post-processing, gap filling and partitioning of data from flux towers.  It also features several powerful data visualisation tools, routines for converting file formats and can be run in interactive and batch modes.  It is open source.
 2. **What does it do?**
-   PyFluxPro takes data recorded at flux towers, averaged over 30 or 60 minutes, and produces a lean, gap filled and partitioned (NEE) product that can be used by researchers interested in process-based studies and by modellers for parameterisation and validation. The user can;
+   PyFluxPro takes data recorded at flux towers, averaged over 30 or 60 minutes, and produces a clean, gap filled and partitioned (NEE) product that can be used by researchers interested in process-based studies and by modellers for parameterisation and validation. The user can;
    1. Select from 8 different quality control tests to automatically remove bad data.
    2. Apply a range of common corrections (WPL, ground heat flux storage term, CO2 storage).
    3. Use data from external sources such as the Bureau of Meteorology (BoM) Automatic Weather Station (AWS) network, the BoM ACCESS-G numerical weather prediction model and the ECMWF Reanalysis product (ERA5) to gap fill meteorological, radiation and soil data.
@@ -13,7 +13,7 @@ Here are some of the more common questions asked about PyFluxPro and their answe
    5. Use 3 methods (SOLO, Lloyd-Taylor and Lasslop) to partition NEE into GPP and ER and provide monthly and annual summaries of carbon, water and energy budgets.
 3. **Does it use 10Hz data or 30 min data?**
    PyFluxPro uses 30 or 60 minute data.  EddyPro, EdiRe and TK3 use 10 or 20 Hz data.
-4. **Why should I use PFP and not EdiRe, Easyflux or EddyPro?**
+4. **Why should I use PyFluxPro and not EdiRe, Easyflux or EddyPro?**
    PyFluxPro and EddyPro, EasyFlux and EdiRe (and TK3) do different things. EddyPro, EdiRe etc are only for processing 10 or 20 Hz data. They can do simple quality control but can not do post-processing, gap filling or partitioning.
 5. **What are the six levels (L1, L2…)?**
    The six levels are (see also Isaac et al, 2016 Biogeosciences):
@@ -43,5 +43,3 @@ Here are some of the more common questions asked about PyFluxPro and their answe
 10. **Why can’t you copy the data directly from the logger into PyFluxPro?  Surely it is easy to automate the data transfer from logger to PyFluxPro without a detour via Excel?**
     PyFluxPro will read a TOA5 output by a Campbell data logger, avoiding the use of Excel.  It will also read a full_output file from EddyPro without going via Excel. But, all the data you want has to be in one CSV file (i.e. one output table from the logger or no biomet data) and the format of the CSV file (i.e. what data is in which column) has to be the same for your entire data set. Otherwise you are straight back to point 9 above. Yes, a generic routine could be written, see point 9 above.
     Lots of people are asking for this so we'll have a look at doing it.
-
-1. 
