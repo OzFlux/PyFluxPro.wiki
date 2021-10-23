@@ -2,7 +2,7 @@
 
 ### Introduction
 
-Everyone who runs a flux tower has their favourite, usually unique, home-made convention when it comes to naming variables and the syntax used for units.  Sometimes, they'll even invent a different convention for each tower in a network.  Sometimes, they'll get so carried away with their cleverness that they'll use completely different ways of writing the same unit **within the same data logger program**.
+Everyone who runs a flux tower has their favourite, usually unique, home-made convention when it comes to naming variables and the syntax used for units.  Sometimes, they'll even invent a different convention for each tower in a network.  Sometimes, they'll get so carried away with their creativity that they'll use completely different ways of writing the same unit **within the same data logger program!**.
 
 Sadly, such creativity has to be curtailed in the interests of simplicity and time saving.  And such creativity has to firmly suppressed if we are to produce a homogeneous data set across multiple sites while meeting rigous convention standards such as Climate and Forecasting Metadata Conventions (CF).
 
@@ -68,17 +68,17 @@ Table 1: Variable name prefix, units, long_name and standard_name attributes for
 | time        | days since 1800-01-01 00:00:00.0 | time                                | time                                                  |
 | ustar       | m/s                              | Friction velocity                   |                                                       |
 
-
+The variable name, units and long_name for less common variables are given in Table 2 below.
 
 Table 2: Variable name prefix, units, long_name and standard_name attributes for less common variables in PyFluxPro.
-
-
 
 | Name        | Units    | long_name                                                    |
 | ----------- | -------- | ------------------------------------------------------------ |
 | AGC_IRGA    | 1        | IRGA automatic gain control value                            |
 | Diag_IRGA   | 1        | IRGA diagnostic value                                        |
 | Diag_SONIC  | 1        | Sonic diagnostic value                                       |
+| Signal_CO2  | 1        | CO2 signal strength                                          |
+| Signal_H2O  | 1        | H2O signal strength                                          |
 | UxA         | g/m^2/s  | Covariance of Ux and H2O                                     |
 | UxC         | mg/m^2/s | Covariance of Ux and CO2                                     |
 | UxT         | m.degC/s | Covariance of Ux and T                                       |
@@ -100,3 +100,18 @@ Table 2: Variable name prefix, units, long_name and standard_name attributes for
 | Uz_SONIC_Av | m/s      | Vertical wind velocity component, sonic coordinates          |
 | Uy_SONIC_Sd | m/s      | Lateral wind velocity component, sonic coordinates, standard deviation |
 | Uy_SONIC_Vr | m^2/s^2  | Lateral wind velocity component, sonic coordinates, variance |
+
+
+
+### More on the variable naming convention
+
+The entry in the **Name** column of Table 1 can be the variable name or just the prefix of a variable name.
+
+The variable naming convention used in PyFluxPro is based on the following:
+
+1. The variable name prefix is determined by the quantity.  For example, any air temperature quantity will begin with **Ta**, any relative humidity quantity will begin with **RH**, any soil moisture quantity will begin with **Sws**.
+2. PyFluxPro will assume that the combination of variable name prefix and units e.g. **Ta** and **degC** will always indicate a sepcific quantity, in this case air temperature.
+3. Quantities measured by different instruments at different locations are generally identified by appending the instrument type and the location to the variable name prefix.  For example, air temperature measured by a Vaisala HMP instrument mounted at 10m would be named **Ta_HMP_10m**.  If there is more than one measurement of air temperature from an HMP instrument at 10m then a letter is appended to the variable name e.g. **Ta_HMP_10ma**.
+4. The convention of adding the instrument type to the variable is not always followed, for example the instrument type is often omitted for soil temperature, heat flux and moisture quantities.  In these cases, ground heat flux for example is simply refered to as **Fg_8cma** or **Fg_8cmb** etc where **Fg** identifies the variable as ground heat flux, **8cm** identifies the depth of the ground heat flux measurement and **a**, **b**, etc are appended to identify spatial replicates.  However, users can include instrument type information in these variable names provided the rules for merging variables into a single name at L3, described below, are followed.
+5. Users are at liberty to use almost any variable name at L1 and L2 but at L3 these must be combined into single variables, containing the best or average of the available data.  For example, all ground heat flux quantities are combined at L3, using the **AverageSeries** instruction, into a single variable named **Fg**.  For air temperatures, several quantities can be combined using **MergeSeries** e.g. merging **Ta_HMP_10m**, **Ta_SONIC_Av** and **Ta_HMP_2m** into a single varable called **Ta**.
+   Combination of several quantities into a single variable is required for **Ta**, **AH** or **RH**, **CO2**, **Ts** etc is required at L3 so that PyFluxPro has a single, best possible quality variable for use at L4 to L6 processing.
