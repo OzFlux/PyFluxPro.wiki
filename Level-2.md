@@ -144,9 +144,51 @@ The example above will apply:
 
 You can add additional date ranges by right clicking on **LowerCheck** or **UpperCheck** and selecting **Add date range**.
 
+##### Editing of the Variables Section
+
+Editing the contents of the **Variables** section is similar to editing other sections in the L2 control file.  Items can be added to or removed from the section using a context-sensitive menu that is displayed when the user right clicks on the section or sub-section titles in the **Parameter** column.  Entries in the **Value** column can be edited by double clicking on the text in the **Value** column and editing the text.
+
+###### Removing a Variable
+
+Variables can be removed from the **Variables** section by right clicking on the variable name and selecting **Remove variable**, see the screenshot below.
+
+![ ](images/Level_2/l2_variables_scetion_remove_variable.png  "")
+
+###### Adding a New Variable
+
+New variables can be added to the this section by right clicking on the **Variables** section title in the **Parameter** column and selecting **Add variable** from the displayed context menu.  The new variable is added after the last entry in the **Variables** section and is given the name **New variable **, see the screenshot below.
+
+![ ](images/Level_2/l2_variables_scetion_add_variable.png  "")
+
+You can also add a new variable immediately above an existing variable by right clicking on the variable name and selecting **New variable**.
+
 #### The Plots Section
 
+The **Plots** section is used to specify the number and type of plots to be produced at the end of the L2 processing.  Visualising data through plots is an important part of processing data using PyFluxPro.  At L2, the plots are designed to show the pre- and post-quality control data so the user can assess how well the quality control checks have worked.  It is often necessary to repeat the L2 processing several times while changing the quality control limits or trying different combinations of quality control before achieving the desired results.
 
+The **Plots** section consists of an arbitrary number of sub-sections and each sub-section name is the title of a plot.  Each plot sub-section has a single entry called **variables** which is a comma separated list of variables to be plotted, see the screenshot below.
+
+![ ](images/Level_2/l2_plots_section.png  "")
+
+You can edit the list of variables to be plotted by double clicking on **variables** entry in the **Value** column.
+
+##### Adding and Removing Plot
+
+Plots can be added to the **Plots** section by right clicking on the **Plots** section title and selecting the type of plot to be added, see below.
+
+![ ](images/Level_2/l2_plots_section_add_plot.png  "")
+
+To remove a plot, right click on the plot in the **Plots** section and select **Remove plot**, see the screenshot below.
+
+![ ](images/Level_2/l2_plots_section_remove_plot.png  "")
+
+##### Disable and Enable Plots
+
+It can take a long time to render all of the requested plots to the screen and this can be frustrating if the user is iterating around a particular set of quality control checks for a small number of variables.
+
+Plots defined in the **Plots** section can be disabled or enabled as required.  Disabled plots wont be rendered to the screen and this speeds up the process of examing a small group of variables.  To disable or enable a plot, right click on the plot name and select the appropriate option, see the screenshot above.  Disabled plots are labelled with **(disabled)**, see below.
+
+![ ](images/Level_2/l2_plots_section_disabled_plots.png  "")
 
 ### Running L2
 
