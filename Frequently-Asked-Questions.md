@@ -6,7 +6,7 @@ Here are some of the more common questions asked about PyFluxPro and their answe
    PyFluxPro is a program for the quality control, post-processing, gap filling and partitioning of data from flux towers.  It also features several powerful data visualisation tools, routines for converting file formats and can be run in interactive and batch modes.  It is open source.
 2. **What does it do?**
    PyFluxPro takes data recorded at flux towers, averaged over 30 or 60 minutes, and produces a clean, gap filled and partitioned (NEE) product that can be used by researchers interested in process-based studies and by modellers for parameterisation and validation. The user can;
-   1. Select from 8 different quality control tests to automatically remove bad data.
+   1. Select from 7 different quality control tests to automatically remove bad data.
    2. Apply a range of common corrections (WPL, ground heat flux storage term, CO2 storage).
    3. Use data from external sources such as the Bureau of Meteorology (BoM) Automatic Weather Station (AWS) network, the BoM ACCESS-G numerical weather prediction model and the ECMWF Reanalysis product (ERA5) to gap fill meteorological, radiation and soil data.
    4. Use Marginal Distribution Sampling (MDS) or a neural network (SOLO) to gap fill flux data, with the ability to use MODIS data (EVI and NDVI) to express the seasonal changes in dynamic ecosystems.
