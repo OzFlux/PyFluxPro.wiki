@@ -192,7 +192,30 @@ Plots defined in the **Plots** section can be disabled or enabled as required.  
 
 ### Running L2
 
-
+Once the user has finished editing the L2 control file, it can be run by using the **Current** option of the **Run** entry on the main menu.  The shortcut to run the current control file is **Ctrl+R** (press and hold down the control key and press the R key).
 
 ### Output from Running L2
+
+#### Files Produced During L2
+
+The L2 processing produces 2 output files:
+
+1. The L2 netCDF containing the same variables read in at L1 but with data identified by the quality control checks as bad set to  values of -9999 and each variable is given a corresponding QC flag whose value represents the quality status of a data value.
+2. An Excel workbook containing summaries of the quality control flag values for each variable.
+
+#### Plots Produced During L2
+
+PyFluxPro produces plots of the quality controlled data at L2.  An example of one of these plots is given below.
+
+![ ](images/Level_2/CumberlandPlain_L2_Turbulentfluxes:EddyPro.png  "")
+
+The L2 plots have several components.  Each plot has 3 columns and can have one or more rows with each row representing data for a particular variable.
+
+The left-most column is time series plots of the L1 (plotted on the left axis in blue) and L2 (plotted on the right axis in red) data.  This allows the user to quickly see the affect of the quality control checks.  In the example above, it is clear that the scales of the L1 time series (left Y axis labels in blue) are quite different from the scales of the L2 time series (right Y axis in red) as a result of the rejection of some L1 data by the quality control checks.  In paticular, the L1 time series for Fe_EP and Fh_EP (plotted in blue) show now seasonal variation.  In contrast, the L2 time series for these variables (in red) shows the expected seasonal pattern.  The quality control checks have removed outliers in the L1 data that obscured the expected seasonal patterns.
+
+Each time series panel has a legend entry in blue in the top left corner of the plot and a legend entry in red in the top right corner of the plot.  The blue legend (top left) relates to the L1 data and the red legend (top right) relates to the L2 data.  For the L1 legend, the numbers in blue after the variable label and units are the total number of points for this variable read from the L1 file, the number of points present in the L1 file and the number of points missing from the L1 file.  For the L2 legend, the numbers in red are the number of points that have passed the L2 quality control checks and the number of points that are either missing or have failed the L2 quality control checks.  The difference between the blue and red numbers is an indication of how many points the quality control checks have removed.
+
+The second column shows diel plots (value as a function of time of day) of the variable after the L2 quality control checks.  The yellow line is the average value as a function of thime of day for the whole data set.  The red and blue lines are the maximum and minimum values respectively also as functions of the time of day.  If **DiurnalCheck** has been used as a quality control check for the variable, the specified range about the mean value is shown as dots (red for the upper limit, blue for the lower limit) on the diel plot, see the top row, Fco2, as an example.
+
+The right-most column is histograms of the quality control flags where the X axis is the quality control flag value and the Y axis is the number of each flag value after the L2 quality control checks.  With respect to the example plot above, a flag value of 2 indicates data rejected by **RangeCheck** and a flag value of 5 indicates data rejected by **DiurnalCheck**.
 
