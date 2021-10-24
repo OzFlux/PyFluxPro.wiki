@@ -1,10 +1,8 @@
-## Level 2
-
-
+## Level 2 - Quality control of data
 
 ### Overview
 
-Level 2, or L2 for short, is the stage where PyFluxPro allows you to remove what you believe to be bad data and to plot the results of the quality control process so you can make sure you are doing something sensible.
+Level 2, or L2 for short, is the stage where PyFluxPro allows you to remove what you believe to be bad data and to plot the results of the quality control process so you can make sure you are doing something sensible.  L2 reads an L1 netCDF file, produces an L2 netCDF and plots of the variables before and after quality control.
 
 Eddy covariance is an inherently noisy measurment technique and the "noisiness" or signal to noise ratio varies a great deal from site to site and even from season to season within a single site.  In general, it's not possible to use flux tower data without some sort of quality control and this is especially true when you get to the later stages of processing, gap filling and partitioning NEE into GPP and ER.  More complex processing steps often act as "noise amplifiers".
 
@@ -24,11 +22,11 @@ The general quality control method is as follows:
 The quality control checks available in PyFluxPro are described below:
 
 1. **DependencyCheck** rejects data values for this variable depending on the state of one or many prerquisite  variables.  If any of the prerequisite variables fail their quality control checks then the data value for this variable is also rejected.
-2. **DiurnalCheck** rejects data values that are more than a specified number of standard deviations away from the mean value for this hour of the day.  The user specifies the number of standard deviations.
+2. **DiurnalCheck** rejects data values that are more than a specified number of standard deviations away from the mean value for this hour of the day.  The user specifies the number of standard deviations.  If you enter a single value for the number of standard deviations, the single value is used for the whole data set.  You can enter 12 values separated by commas to specify different values for each month of the year.
 3. **ExcludeDates** allows the user to reject data based on one or more date ranges.
 4. **ExcludeHours** allows the user to reject data for specified hours of the day for one or more date ranges.
 5. **LowerCheck** rejects data that lies below a lower bound for an arbitrary number of date ranges, the lower bound is piece-wise linear.
-6. **RangeCheck** rejects data values that lie outside the specified **lower** and **upper** ranges specified by the user.
+6. **RangeCheck** rejects data values that lie outside the specified **lower** and **upper** ranges specified by the user.  If you enter a single value for the **lower** and **upper** limits, the single value is used for the whole data set.  You can enter 12 values separated by commas to specify different values for each month of the year.
 7. **UpperCheck** rejects data that lies above an upper bound for an arbitrary number of date ranges, the upper bound is piece-wise linear.
 
 In addition to the quality control checks, PyFluxPro can apply 2 functions at L2:
@@ -93,9 +91,58 @@ The **SONIC_Check** and **IRGA_Check** options allow the user to turn off the de
 
 #### The Variables Section
 
+##### Description of the Variables section
 
+The **Variables** section is where the user specifies the quality control checks to be applied to the variables read in at L1.  An example of a variable subsection from the Loxton control file is shown below.
 
+![ Image of the Variables section in an L2 control file](images/Level_2/l2_variables_section.png  "Level 2 Variables Section")
 
+The name of the variable sub-section in the **Parameter** column, **AH_HMP_10m** in this case, is the variable name in the netCDF file.
+
+Each quality control check forms a sub-section within the variable section and each of the quality control checks has additional entries that specify how the check will be used.  In the example above, the **RangeCheck** will be applied with a lower limit of 0.0 and an upper limit of 35.0.  You can specify a different limit for each month of the year by entering 12 values separated by commas.
+
+You can add quality control checks to a variable by right clicking on the variable name to display a context menu with the available quality control checks.  Select one and it will be added to the variable section.
+
+![ Image of the Variables section add QC context menu in an L2 control file](images/Level_2/l2_variables_section_add_qc_context_menu.png  "Level 2 Variables Section add QC context menu")
+
+The sections below desribes the options for each of the quality control checks.
+
+##### Description of the Quality Control Checks
+
+###### DependencyCheck
+
+![ ](images/Level_2/l2_variables_section_dependency_check.png  "")
+
+The example above makes the **AH_HMP_10M** variable dependent on the **Ta_HMP_10m** variable.  Any records rejected from **Ta_HMP_10m** will laso be rejected from **AH_HMP_10m**.
+
+###### DiurnalCheck
+
+![ ](images/Level_2/l2_variables_section_diurnal_check.png  "")
+
+The example above will reject any **AH_HMP_10m** data that lies outside of the range +/- 5 standard deviations about the mean for the the time of day.  For example, the mean and standard deviation are calculated for all data at 06:00 and any points at 06:00 that are outside +/- 5 standard deviations of that mean are rejected.
+
+###### ExcludeDates
+
+![ ](images/Level_2/l2_variables_section_exclude_dates.png  "")
+
+The example above will exclude all data between 2021-01-01 00:30 and 2021-02-01 00:00 i.e. the month of January.  You can add additional date ranges by right clicking on **ExcludeDates** and selecting **Add date range**.
+
+###### ExcludeHours
+
+![ ](images/Level_2/l2_variables_section_exclude_hours.png  "")
+
+The example above will exclude all data for the hours of 12:30 and 13:00 between 2021-01-01 00:30 and 2021-02-01 00:00 i.e. the month of January.  You can add additional date ranges by right clicking on **ExcludeHours** and selecting **Add hour range**.
+
+###### LowerCheck and UpperCheck
+
+![ ](images/Level_2/l2_variables_section_lower_upper.png  "")
+
+The example above will apply:
+
+1. A lower limit to the data that starts at 0.0 on 2021-01-01 and rises to 10.0 on 2021-02-01.
+2. An upper limit to the data that starts at 30.0 on 2021-01-01 and drops to 20.0 on 2021-02-01.
+
+You can add additional date ranges by right clicking on **LowerCheck** or **UpperCheck** and selecting **Add date range**.
 
 #### The Plots Section
 
