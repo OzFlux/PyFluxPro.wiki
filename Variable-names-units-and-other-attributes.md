@@ -98,8 +98,8 @@ Table 2: Variable name prefix, units, long_name and standard_name attributes for
 | UzC         | mg/m^2/s | Covariance of Uz and CO2                                     |
 | UzT         | m.degC/s | Covariance of Uz and T                                       |
 | Uz_SONIC_Av | m/s      | Vertical wind velocity component, sonic coordinates          |
-| Uy_SONIC_Sd | m/s      | Lateral wind velocity component, sonic coordinates, standard deviation |
-| Uy_SONIC_Vr | m^2/s^2  | Lateral wind velocity component, sonic coordinates, variance |
+| Uz_SONIC_Sd | m/s      | Vertical wind velocity component, sonic coordinates, standard deviation |
+| Uz_SONIC_Vr | m^2/s^2  | Vertical wind velocity component, sonic coordinates, variance |
 
 
 
