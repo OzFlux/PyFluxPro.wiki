@@ -43,7 +43,7 @@ The **SONIC_Check** and **IRGA_Check** can be disabled, see the description of t
 
 ### The L2 Control File
 
-The L5 control file consists of the following sections:
+The L2 control file consists of the following sections:
 
 1. Files
 2. Options
