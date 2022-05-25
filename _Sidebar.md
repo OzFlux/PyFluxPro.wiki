@@ -35,7 +35,6 @@
        4. [The Massman Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-3#the-massman-section)
        5. [The Variables Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-3#the-variables-section)
        6. [The Plots Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-3#the-plots-section)
-
     5. [Running L3](https://github.com/OzFlux/PyFluxPro/wiki/Level-3#running-l3)
     6. [Output from Running L3](https://github.com/OzFlux/PyFluxPro/wiki/Level-3#output-from-running-l3)
 
