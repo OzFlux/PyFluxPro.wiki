@@ -37,8 +37,17 @@
        6. [The Plots Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-3#the-plots-section)
     5. [Running L3](https://github.com/OzFlux/PyFluxPro/wiki/Level-3#running-l3)
     6. [Output from Running L3](https://github.com/OzFlux/PyFluxPro/wiki/Level-3#output-from-running-l3)
-
 12. [Level 4](https://github.com/OzFlux/PyFluxPro/wiki/Level-4)
+    1. [Overview](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#overview)
+    2. [Background](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#background)
+    3. [The L4 Control File](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#the-l4-control-file)
+       1. [Files Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#the-files-section)
+       2. [Options Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#the-options-section)
+       3. [Drivers Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#the-drivers-section)
+
+    4. [Running L4](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#running-l4)
+    5. [Output from Running L4](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#output-from-running-l4)
+
 13. [Level 5](https://github.com/OzFlux/PyFluxPro/wiki/Level-5)
     1. [Overview](https://github.com/OzFlux/PyFluxPro/wiki/Level-5#overview)
     1. [Background](https://github.com/OzFlux/PyFluxPro/wiki/Level-5#background)
