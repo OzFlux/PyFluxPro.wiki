@@ -44,10 +44,8 @@
        1. [Files Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#the-files-section)
        2. [Options Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#the-options-section)
        3. [Drivers Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#the-drivers-section)
-
     4. [Running L4](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#running-l4)
     5. [Output from Running L4](https://github.com/OzFlux/PyFluxPro/wiki/Level-4#output-from-running-l4)
-
 13. [Level 5](https://github.com/OzFlux/PyFluxPro/wiki/Level-5)
     1. [Overview](https://github.com/OzFlux/PyFluxPro/wiki/Level-5#overview)
     1. [Background](https://github.com/OzFlux/PyFluxPro/wiki/Level-5#background)
