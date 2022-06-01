@@ -52,6 +52,14 @@ There are 4 global attributes that must be present before PyFluxPro can run:
 
 The example L1 control file above shows the common global attributes used by OzFlux in the L1 netCDF files.  The user can add more global attributes by right-clicking on the **Global** section heading in the **Parameter** column and selecting **Add attribute**.  Global attributes can be removed by right clicking on the attribute name in the **Parameter** column and selecting **Remove attribute**.
 
+##### A note about the time_zone global attribute
+
+The time zone of your site is very important information for some users of your data since it specifies the relationship between the local time at your site and UTC and any changes to or from daylight savings time.  PyFluxPro does not use the **time_zone** global attribute itself and it never alters the relationship between your data and the time stamp it came with.  That is sacrosanct!
+
+The **time_zone** global attribute is checked when L1 is run by comparing the entry in the L1 control file to the time zone derived from the site latitude and longitude.  This is to avoid having the wrong time zone in the netCDF metadata, in obeyance of Isaac's Second Law ("The only thing worse than no metadata is incorrect metadata.").  This means that the entry for the **time_zone** global attribute must conform to the format used for time zones by Python.  This is usually of the form "country/city" e.g. "Australia/Melbourne" for my home town.
+
+A full list of time zones in the correct format for use in the L1 control file is available at https://en.wikipedia.org/wiki/List_of_tz_database_time_zones#List.
+
 #### The Variables section
 
 ##### Description of the Variables section
