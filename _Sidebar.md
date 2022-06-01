@@ -11,7 +11,7 @@
    2. [The L1 Control File](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#the-l1-control-file)
       1. [Files Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#the-files-section)
       2. [Global Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#the-global-section)
-         1. [A note about time_zone](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#the-global-section#a-note-about-the-time_zone-global-attribute)
+         1. [A note about time_zone](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#a-note-about-the-time_zone-global-attribute)
       3. [Variables Section](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#the-variables-section)
    3. [Running L1](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#running-l1)
    4. [Output from Running L1](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#output-from-l1)
