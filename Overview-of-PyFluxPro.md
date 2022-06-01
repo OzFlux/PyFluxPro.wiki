@@ -26,3 +26,12 @@ PyFluxPro uses text-based control files to specify which quality control and pro
 The typical workflow for all processing levels is to open the appropriate control file in PyFluxPro, edit the control file using the right-click, context-sensitive menu or direct editing via the GUI to reflect the users processing choices, save any changes and then run PyFluxPro with the edited control file.
 
 Detailed explanations of the control files and how to edit them are given in the sections for each processing level.
+
+### A Note About Time
+
+The whole area of data logger time stamps and time zones is complicated and can get messy very quickly.  This section explains a few things about the way PyFluxPro uses time:
+
+1. PyFluxPro never alters the relationship between your data and its timestamp.  That is sacrosanct!  The timestamp that your data has when it is read in at L1 is always preserved.
+2. The time zone of your site is entered in the **Global** section of the L1 control file and becomes a global attribute in the L1 and subsequent netCDF files.  PyFluxPro does not use the time zone but it does check the specified time zone against the site latitude and longitude to make sure they are consistent.  A full list of time zones in the format expected by PyFluxPro is available at https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.
+3. L1 to L3, L5 and L6 processing make no assumptions about the timestamp of your data.  When using alternate data to gap fill meteorological data at L4, PyFluxPro assumes that the timestamp of the flux tower data and the alternate data are in the same time zone.  TERN Ecosystem Processes Central Node supplies alternate data from automatic weather stations, numerical weather prediction models and reanalyses for each TERN/OzFlux site in local time for that site.
+4. Date and times used internally by PyFluxPro do not have a time zone associated with them.
