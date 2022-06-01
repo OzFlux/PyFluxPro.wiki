@@ -13,6 +13,10 @@ PyFluxPro uses 2 types of data when filling gaps in the meteorological variables
 
 The primary source of data for gap filling at L4 comes from alternative sources e.g. AWS, ACCESS and ERA5.  However, there may be times when all 3 are missing, for example, when gaps in their own data align (very rare but not unknown) or when the AWS, ACCESS and ERA5 ends before the tower data (due to the monthly update cycle).  In these cases, the fall back is climatology and this gap filling data source is used to make sure there are no gaps in the meteorological data.
 
+Before we leave the overview of gap filling, it is worth restating Isaac's First Law (gap filling version):
+
+- **It is far easier to collect good data from the start than to gap fill bad data.**
+
 ### Background
 
 #### Gap Filling Meteorological Data

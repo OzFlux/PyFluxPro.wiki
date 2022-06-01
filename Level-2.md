@@ -10,6 +10,10 @@ Programs that calculate the average fluxes from 10 or 20 Hz data, such as EddyPr
 
 A word of caution.  Many of these quality control techniques are subjective, not objective.  They allow you to remove what you consider to be bad data so that later processing stages, particularly those based on statistical techniques such as u* threshold detection and gap filling, will work effectively.  However, their subjective nature makes them dangerous.  It is possible to produce very clean-looking, smooth data sets using these quality control techniques but in the process you may remove a lot of good data simply because it doesn't conform to your idea of how your ecosystem shoud behave.  Use these techniques carefully, not blindly, and always ask yourself if your processing methods support your intended analysis.
 
+Before we leave the overview of quality control, it is worth restating Isaac's First Law (quality control version):
+
+- **It is far easier to collect good data from the start than to clean up bad data.**
+
 ### The Quality Control Checks
 
 The general quality control method is as follows:

@@ -9,6 +9,10 @@ Three methods for gap filling fluxes are available at L5:
 
 An important consideration for gap filling the turbulent fluxes is filtering out those times when there is insufficient turbulence in the layer between the eddy covariance (EC) instruments and the surface to ensure the EC measurements are representative of surface exchange. It is recommended that u* filtering of the data be applied before gap filling, see the following section.
 
+Before we leave the overview of gap filling, it is worth restating Isaac's First Law (gap filling version):
+
+- **It is far easier to collect good data from the start than to gap fill bad data.**
+
 ### Background
 #### u* Filtering
 Eddy covariance (EC) measurements are only representative of surface exchange when there is sufficient turbulence in the layer between the surface and the EC instruments to keep that layer well mixed. When this layer becomes stable, usually at night, this requirement is not met and turbulent fluxes, particularly the CO2 flux (Fco2), from these times must be rejected or subsequent calculations of ecosystem respiration (ER) will be underestimated.
