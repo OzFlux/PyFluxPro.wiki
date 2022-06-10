@@ -109,12 +109,25 @@ To install PyFluxPro using **git**, follow these steps:
 1. Clone the PyFluxPro repository by typing **git clone https://github.com/OzFlux/PyFluxPro.git** at the command prompt.
 1. PyFluxPro is now installed but needs a Python virtual environment to be created with the required packages before it can be used.
 
-#### Creating the PyFluxPro virtual environment
+##### Creating the PyFluxPro virtual environment
 
 Miniconda3 installs a minimal version of Python that does not include all of the packages required by PyFluxPro. The easiest way to configure the Miniconda3 installation so that it includes all of the required packages is to create a virtual environment using the **environment.yml** file supplied with PyFluxPro. **Conda** virtual environments are explained at https://conda.io/docs/user-guide/tasks/manage-environments.html. You can read the docs (always recommended!) or you can follow the steps below:
 
 1. Open a command (or terminal) window and use **cd** to navigate to the PyFluxPro directory.
 1. At the command prompt in the PyFluxPro directory, type **conda env create -f environment.yml** to create the virtual environment. This process downloads and installs the packages required by PyFluxPro which may take several minutes. The default name of the environment created is **pfp_env**.
+
+##### Building the executable files for Linux
+
+This step is only required if you are using PyFluxPro on Linux. The executable files are downloaded when the PyFluxPro repository is cloned under the Windows and macOS operating systems. Building the executable files for use on Linux requires the GNU Compiler Collection (gcc, C and C++) and the GNU make utility to be installed. These are usually installed by default for Linux distributions.
+
+The build process is controlled by the **make_nix** shell script file in the PyFluxPro directory. To run the script file:
+
+1. Use **cd** to navigate to the PyFluxPro directory.
+1. Type **./make_nix** at the command prompt in the PyFluxPro directory to run the script file.
+1. Check that the following files exist once the script has finished;
+   1. **sofm**, **solo** and **seqsolo** in the PyFluxPro/solo/bin directory.
+   1. **ustar_mp** in the PyFluxPro/mpt/bin directory.
+   1. **gf_mds** in the PyFluxPro/mds/bin directory.
 
 #### Running PyFluxPro
 
@@ -131,19 +144,6 @@ The simplest way to run PyFluxPro is from the command line:
 
 
 After a short time, the PyFluxPro GUI will appear. This can take a couple of minutes when the program is run for the first time.  PyFluxPro should now be ready to use.
-
-#### Building the executable files for Linux
-
-This step is only required if you are using PyFluxPro on Linux. The executable files are downloaded when the PyFluxPro repository is cloned under the Windows and macOS operating systems. Building the executable files for use on Linux requires the GNU Compiler Collection (gcc, C and C++) and the GNU make utility to be installed. These are usually installed by default for Linux distributions.
-
-The build process is controlled by the **make_nix** shell script file in the PyFluxPro directory. To run the script file:
-
-1. Use **cd** to navigate to the PyFluxPro directory.
-1. Type **./make_nix** at the command prompt in the PyFluxPro directory to run the script file.
-1. Check that the following files exist once the script has finished;
-   1. **sofm**, **solo** and **seqsolo** in the PyFluxPro/solo/bin directory.
-   1. **ustar_mp** in the PyFluxPro/mpt/bin directory.
-   1. **gf_mds** in the PyFluxPro/mds/bin directory.
 
 #### Updating PyFluxPro
 
