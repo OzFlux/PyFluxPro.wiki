@@ -1,6 +1,6 @@
 ## Installing PyFluxPro
 
-#### General
+### General
 
 There are 2 ways to install PyFluxPro:
 
@@ -26,11 +26,11 @@ There are advantages and disadvantages to both methods of installing:
    2. Disadvantages;
       1. Requires installation of **Python** and **git**.
 
-#### Single File Installers
+### Single File Installers
 
 The single file installers are available from https://github.com/OzFlux/Installers.git.
 
-##### Downloading
+#### Downloading
 
 You can download the installer by following these steps:
 
@@ -39,9 +39,9 @@ You can download the installer by following these steps:
 3. Click on the **Download** button at the right hand edge of the screen.
 4. The file will start downloading after a delay of several seconds.
 
-##### Installing
+#### Installing
 
-###### Windows
+##### Windows
 
 Follow these steps to install PyFluxPro:
 
@@ -51,7 +51,7 @@ Follow these steps to install PyFluxPro:
 
 Note that if your computer is administered by an IT section, you may not be able to install PyFluxPro because you don't have full administrator privileges.  Contact your local, friendly IT people for help.
 
-###### macOS
+##### macOS
 
 Follow these steps to install PyFluxPro:
 
@@ -63,7 +63,7 @@ Follow these steps to install PyFluxPro:
 
 Note that if your computer is administered by an IT section, you may not be able to install PyFluxPro because you don't have full administrator privileges.  Contact your local, friendly IT people for help.
 
-#### Installing from GitHub
+### Installing from GitHub
 
 There are 4 steps to installing PyFluxPro from the GitHub repository:
 
@@ -74,7 +74,7 @@ There are 4 steps to installing PyFluxPro from the GitHub repository:
 
 **NOTE:** A fifth step is required when installing PyFluxPro on Linux. The extra step is to build the executable files for the SOLO neural network, the MPT u* threshold detection scheme and the MDS gap filling routine, see below for details.
 
-##### Installing Python
+#### Installing Python
 
 PyFluxPro is written for Python V3+ and uses a number of standard and 3rd party Python modules.
 OzFlux uses and recommends the Miniconda3 (https://conda.io/miniconda.html) Python V3+ distribution. This is a minimalist installation of Python which installs into your home directory and can then be automatically configured to provide all of the Python modules used by PyFluxPro.
@@ -89,7 +89,7 @@ The currently recommended way to configure the Miniconda3 installation is to cre
 
 At the end of this process, you should have a functioning, although minimal, installation of the Python language interpeter.
 
-##### Installing "git"
+#### Installing "git"
 
 The version control program **git** provides a convenient way to install PyFluxPro and to update PyFluxPro once it has been installed.
 
@@ -99,7 +99,7 @@ The version control program **git** provides a convenient way to install PyFluxP
 1. Follow the instructions on the **git** web page to install the **git** version control software.
 1. Accept all the defaults during the installation.
 
-##### Installing PyFluxPro using "**git**"
+#### Installing PyFluxPro using "**git**"
 
 PyFluxPro is easily installed using the **git** version control software. This process is refered to as "cloning" the PyFluxPro repository (this web page). When PyFluxPro is installed using **git** then **git** can also be used to easily update PyFluxPro to make sure you are always using the most recent version. This is a good idea because PyFluxPro is frequently updated to fix bugs and add new features.
 
@@ -109,14 +109,14 @@ To install PyFluxPro using **git**, follow these steps:
 1. Clone the PyFluxPro repository by typing **git clone https://github.com/OzFlux/PyFluxPro.git** at the command prompt.
 1. PyFluxPro is now installed but needs a Python virtual environment to be created with the required packages before it can be used.
 
-##### Creating the PyFluxPro virtual environment
+#### Creating the PyFluxPro virtual environment
 
 Miniconda3 installs a minimal version of Python that does not include all of the packages required by PyFluxPro. The easiest way to configure the Miniconda3 installation so that it includes all of the required packages is to create a virtual environment using the **environment.yml** file supplied with PyFluxPro. **Conda** virtual environments are explained at https://conda.io/docs/user-guide/tasks/manage-environments.html. You can read the docs (always recommended!) or you can follow the steps below:
 
 1. Open a command (or terminal) window and use **cd** to navigate to the PyFluxPro directory.
 1. At the command prompt in the PyFluxPro directory, type **conda env create -f environment.yml** to create the virtual environment. This process downloads and installs the packages required by PyFluxPro which may take several minutes. The default name of the environment created is **pfp_env**.
 
-##### Running PyFluxPro
+#### Running PyFluxPro
 
 The simplest way to run PyFluxPro is from the command line:
 
@@ -132,7 +132,7 @@ The simplest way to run PyFluxPro is from the command line:
 
 After a short time, the PyFluxPro GUI will appear. This can take a couple of minutes when the program is run for the first time.  PyFluxPro should now be ready to use.
 
-##### Building the executable files for Linux
+#### Building the executable files for Linux
 
 This step is only required if you are using PyFluxPro on Linux. The executable files are downloaded when the PyFluxPro repository is cloned under the Windows and macOS operating systems. Building the executable files for use on Linux requires the GNU Compiler Collection (gcc, C and C++) and the GNU make utility to be installed. These are usually installed by default for Linux distributions.
 
@@ -145,7 +145,7 @@ The build process is controlled by the **make_nix** shell script file in the PyF
    1. **ustar_mp** in the PyFluxPro/mpt/bin directory.
    1. **gf_mds** in the PyFluxPro/mds/bin directory.
 
-##### Updating PyFluxPro
+#### Updating PyFluxPro
 
 PyFluxPro is still being actively developed and there are frequent changes to fix bugs and add new features. It is always a good idea to update your installation to the latest version every few days. Updating PyFluxPro is easy when the installation was done using the **git** version control software.
 
@@ -155,7 +155,7 @@ To update a PyFluxPro installation done by **git**, follow these steps:
 1. Type **git pull origin master** at the command prompt in the PyFluxPro directory. This will update the PyFluxPro installation.
 1. It is a good idea to update the virtual environment when you update PyFluxPro. To do this, type **conda env update -f environment.yml** at the command prompt in the PyFluxPro directory. If you have difficulty with this, see https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html for instructions on removing and creating a virtual environment.
 
-##### Removing PyFluxPro
+#### Removing PyFluxPro
 
 Occasionally, a major, new release of PyFluxPro will require you to remove the old version and start again from scratch.  Or perhaps you tried some modifications to your local installation and things got out of hand.  Or maybe you just decided that PyFluxPro is the useless product of a deluded mind and simply not worth the disk space.  Here is how you can remove it.
 
