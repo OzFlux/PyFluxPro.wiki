@@ -7,6 +7,7 @@
    4. [Running PyFluxPro](https://github.com/OzFlux/PyFluxPro/wiki/Installing-PyFluxPro#running-pyfluxpro)
    5. [Updating PyFluxPro](https://github.com/OzFlux/PyFluxPro/wiki/Installing-PyFluxPro#updating-pyfluxpro)
    6. [Removing PyFluxPro](https://github.com/OzFlux/PyFluxPro/wiki/Installing-PyFluxPro#removing-pyfluxpro)
+4. [Using the Examples](https://github.com/OzFlux/PyFluxPro/wiki/Using-the-Examples)
 4. [Overview of PyFluxPro](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro)
    1. [General](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#general)
    2. [Processing Levels](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#processing-levels)
