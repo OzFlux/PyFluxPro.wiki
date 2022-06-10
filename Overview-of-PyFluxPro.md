@@ -63,16 +63,24 @@ The typical steps in moving between L3 and L4 involve:
 
 Processing from L4 to L6 is relatively straightforward:
 
-1. 
-
-
+1. L4 is designed to fill gaps in the meteorological data from the flux tower, see https://github.com/OzFlux/PyFluxPro/wiki/Level-4 for details.  This is a necessary prerequisite to gap filling the fluxes at L5 since that process depends on having no gaps in the meteorological data.  To fill the gaps in the meteorological data we can use;
+   1. Climatological data for the site calculated from the **Utilities/Climatology** step above.
+   2. Automatic weather station (AWS) data.
+   3. Numerical weather prediction (NWP) models.
+   4. Global reanalysis products such as ERA5.
+2. L5 is designed to fill gaps in the fluxes from the flux tower, see https://github.com/OzFlux/PyFluxPro/wiki/Level-5.  This is necessary to produce budgets of carbon (NEE) and water exchange at the site.  PyFluxPro offers 3 strategies for filling gaps in the flux data:
+   1. A neural network (SOLO) optimised to fill gaps less than ~14 days (short gaps) using primarily site data.
+   2. Marginal Distribution Sampling (MDS) as described in Reichstein et al and used for the FluxNet 2015 synthesis.
+   3. A neural network (SOLO) optimised to fill gaps longer than ~14 days (long gaps) using data from remote sensing e.g. MODIS.
+3. L6 is for partitioning Net Ecosystem Exchange (NEE) into Ecosystem Respiration (ER) and Gross Primary Productivity (GPP);
+   1. Here be Dragons ...
 
 ### A Note About Time
 
 The whole area of data logger time stamps and time zones is complicated and can get messy very quickly.  This section explains a few things about the way PyFluxPro uses time:
 
 1. PyFluxPro never alters the relationship between your data and its timestamp.  That is sacrosanct!  The timestamp that your data has when it is read in at L1 is always preserved.
-2. The time zone of your site is entered in the **Global** section of the L1 control file and becomes a global attribute in the L1 and subsequent netCDF files.  PyFluxPro does not use the time zone but it does check the specified time zone against the site latitude and longitude to make sure they are consistent.  A full list of time zones in the format expected by PyFluxPro is available at https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.
+2. The time zone of your siprerequistete is entered in the **Global** section of the L1 control file and becomes a global attribute in the L1 and subsequent netCDF files.  PyFluxPro does not use the time zone but it does check the specified time zone against the site latitude and longitude to make sure they are consistent.  A full list of time zones in the format expected by PyFluxPro is available at https://en.wikipedia.org/wiki/List_of_tz_database_time_zones.
 3. L1 to L3, L5 and L6 processing make no assumptions about the timestamp of your data.  When using alternate data to gap fill meteorological data at L4, PyFluxPro assumes that the timestamp of the flux tower data and the alternate data are in the same time zone.  TERN Ecosystem Processes Central Node supplies alternate data from automatic weather stations, numerical weather prediction models and reanalyses for each TERN/OzFlux site in local time for that site.
 4. PyFluxPro makes no assumption about the timestamp referring to the start or end of the averaging period.  However, the alternate data supplied by TERN EPCN for gap filling at L4 uses the convention that the timestamp refers to the **end** of the averaging period.  To be consistent with this, the timestamp of the data at L1 should also refer to the **end** of the averaging period.
    **NOTE**: the gap filling at L4 removes any phase difference between the alternate and flux tower data by doing a lagged correlation before the least squares fit and this should deal with any timestamp inconsistencies but it is best to not rely on this feature.
