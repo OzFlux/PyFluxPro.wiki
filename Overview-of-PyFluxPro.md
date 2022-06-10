@@ -4,11 +4,11 @@
 
 PyFluxPro takes data recorded at a flux tower and process this data to a final, gap-filled product with Net Ecosystem Exchange (NEE) partitioned into Gross Primary Productivity (GPP) and Ecosystem Respiration (ER).  The starting point is an Excel workbook containing flux tower data typically averaged over 30 or 60 minutes.  The finish point is a collection of netCDF and Excel files containing gap filled and partitioned data at the tower time step and daily, monthly, annual and cumulative summaries.  PyFluxPro can be used interactively, allowing users to fine tune the processing at each stage after reviewing plots of the intermediate data, or in a batch mode, where multiple processing stages can be linked together and performed without supervision.
 
-Further descriptions of PyFluxPro are contained in 2 documents included in the PyFluxPro/docs directory: the Powerpoint presentation "An_Introduction_to_PyFluxPro.pptx" and a paper from the Biogeosciences OzFlux Special Issue in 2017 "bg-14-2903-2017.pdf".
+Further descriptions of PyFluxPro are contained in 2 documents included in the PyFluxPro/docs directory: the PowerPoint presentation "An_Introduction_to_PyFluxPro.pptx" and a paper from the Biogeosciences OzFlux Special Issue in 2017 "bg-14-2903-2017.pdf".
 
 ### Processing Levels
 
-PyFluxPro is built around 6 processing stages:
+PyFluxPro is built around 6 processing levels:
 
 1. Level 1 (L1) - reads data from an Excel workbook, combines it with user-specified metadata and writes the data and metadata to an L1 netCDF file.
 2. Level 2 (L2) - reads the L1 netCDF file, applies the user specified quality control measures to the data, plots the pre- and post-quality controlled data (described in the Level 2 section) and writes the quality controlled data to an L2 netCDF file.
@@ -26,6 +26,46 @@ PyFluxPro uses text-based control files to specify which quality control and pro
 The typical workflow for all processing levels is to open the appropriate control file in PyFluxPro, edit the control file using the right-click, context-sensitive menu or direct editing via the GUI to reflect the users processing choices, save any changes and then run PyFluxPro with the edited control file.
 
 Detailed explanations of the control files and how to edit them are given in the sections for each processing level.
+
+### Typical Workflow using PyFluxPro
+
+PyFluxPro is designed to be very flexible so there are a large number of possible data paths through the application.  Here we describe the most typical data path and the one used by the example files, see https://github.com/OzFlux/PyFluxPro/wiki/Using-the-Examples.  The diagram below shows the basic workflow and is taken from the PowerPoint presentation **An_Introduction_to_PyFluxPro.pptx** in the PyFluxPro/docs folder.
+
+![](images/Overview_of_PyFluxPro/PyFluxPro_basic_workflow.png)
+
+The starting point for PyFluxPro is usually data direct from the data logger (fluxes calculated by PyFluxPro from the covariances)  or the output from a program for calculating fluxes such as EddyPro (fluxes calculated by EddyPro from the 10 or 20 Hz turbulence data).  These can be read as CSV files but it is usually more convenient to assemble multiple CSV files into a single Excel L1 workbook with each CSV as a separate worksheet.
+
+PyFluxPro doesn't care what period of data you use at a particular level.  However, it's convenient, with long term sites, to use yearly files for L1 to L3 processing and then to concatenate the yearly L3 files to a single, multi-year file for processing beyond L3.
+
+So, a typical workflow,for each year, for a site active over many years would be:
+
+1. Create an L1 workbook for the current year, usually this is simply a matter of starting with an example L1 workbook (e.g. last years) as a template and copying this year's data into that template file.
+2. Run the L1 workbook through to L3.  You can use the L1 to L3 control files from the previous year as templates for this year's processing.
+3. Update the L1 workbook with new data as it is received from the site and repeat step 2 above.
+4. When a year is finished or when you want to push the data collected so far through gap filling and partitioning then;
+   1. Concatenate all years collected to date.
+   2. Do the climatology using the **Utilities/Climatology** menu option.  The Excel workbook output by this step will be used at L4.
+   3. Do the u* threshold detection using the **Utilities/u* threshold** menu option.  The Excel workbook output by this step will be used at L5.
+
+The typical workflow for PyFluxPro between L3 and L4 would be as shown below.
+
+![](images/Overview_of_PyFluxPro/L3_to_L4_workflow.png)
+
+The typical steps in moving between L3 and L4 involve:
+
+1. Concatenating the yearly L3 files into a single, multi-year L3 file.  See the concatenation control file examples in PFP_examples or in the PyFluxPro/controlfiles/templates.  Concatenating files must be done through a control file because the user has to tell PyFluxPro what files have to be concatenated and what output file should be created.
+2. Running the climatology on the multi-year L3 file.  This process produces a climatology Excel workbook that can be used as a source of alternate data when gap filling meteorological data at L4.  This can be done through the **Utilities/Climatology** menu option or by opening a climatology control file in the PyFluxPro GUI, editing the control file and running it.
+3. Running the u* threshold detection routines on the multi-year L3 files to estimate the u* threshold for each year.  This can be done through the **Utilities/u* threshold** menu option.  There are 4 different methods available for estimating the u* threshold;
+   1. CPD (Barr) - a Python implementation of the original Barr et al MATLAB scripts.
+   2. CPD (McHugh) - an implementation of the Barr et al CPD technique based, more or less, on what was presented in the original paper.
+   3. CPD (McNew) - a reimplementation of the CPD method from Barr et al that is closer to the original MATLAB scripts but not a line-by-line translation of MATLAB to Python.
+   4. MPT - an implementation of the Moving Point Threshold technique from Papale et al using the same C code as used in the FluxNet 2015 synthesis
+
+Processing from L4 to L6 is relatively straightforward:
+
+1. 
+
+
 
 ### A Note About Time
 

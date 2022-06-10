@@ -1,10 +1,32 @@
-# Examples
+## Using the Examples
 
-Welcome to the PyFluxPro Examples repository!
+### General
 
-The repository contains ZIP files for 3 TERN Ecosystem Processes/OzFlux sites; Calperum, Cumberland Plain and Loxton.  These files are intended to be used as examples for using PyFluxPro.  Each ZIP file contains all of the files required to complete processing the site data from ingestion (L1) to partitioning (L6), including L1 data files (as Excel workbooks), control files for all levels of processing and alternate data (AWS, ACCESS and ERA5) for gap filing meteorological data at L4.
+There are example files for 3 OzFlux/TERN Ecosystem Processes sites; Calperum, Cumberland Plain and Loxton.
 
-## Downloading
+These files are intended to be used as examples for using PyFluxPro.  Each ZIP file contains all of the files required to complete processing the site data from ingestion (L1) to partitioning (L6), including L1 data files (as Excel workbooks), control files for all levels of processing and alternate data (AWS, ACCESS and ERA5) for gap filing meteorological data at L4.  Each site highlights the different ways that PyFluxPro works.
+
+#### Loxton
+
+This site was an irrigated almond orchard in South Australia, not far from the town of Renmark.  The data period is just less than 1 year but the data is of very high quality and this makes it an excellent example site.
+
+The eddy covariance system consisted of a CSAT3 sonic anemometer, an Li-7500 infra-red gas analyser (IRGA) and a CR3000 data logger.  The turbulence data was processed using EddyPro to calculate the 30 minute fluxes.  The EddyPro output and biomet data has been assembled into an Excel workbook, Loxton_L1.xls, in the Loxton/Data/Tower folder.  The short period of the Loxton data means that it can be processed in a single block and does not need to be split into individual years.
+
+#### Calperum
+
+This site is over a regenerating mallee ecosystem in South Australia near the town of Renmark.  The site details can be seen at https://www.ozflux.org.au/monitoringsites/calperum/index.html.
+
+The files for this site offer 3 example processing paths:
+
+1. L1 to L3 processing of data for 2016 using the typical OzFlux data path (PFP calculates fluxes from covariances at L3), see the control files in PFP_examples/Calperum/controlfiles/OxFlux and the L1 workbook in PFP_examples/Calperum/Data/OzFlux/2016/.
+2. L1 to L3 processing of data for 2016 using the output from EddyPro (fluxes calculated by EddyPro and read in at L1), see the control files in PFP_examples/Calperum/controlfiles/EddyPro and the L1 workbook in PFP_examples/Calperum/Data/EddyPro/2016/.
+3. L4 to L6 processing of data for 2010 to 2020 using L3 data downloaded from the OzFlux Data Portal (https://data.ozflux.org.au/portal/pub/viewColDetails.jspx?collection.id=1882712&collection.owner.id=703&viewType=anonymous).
+
+#### Cumberland Plain
+
+
+
+### Downloading
 
 You can download the example files for a site by following these steps:
 
@@ -12,9 +34,7 @@ You can download the example files for a site by following these steps:
 2. Click on the **Download** button at the top right corner of the window displaying this message.
 3. The file will start downloading after a delay of several seconds.
 
-## Using the Examples
-
-### A note about folders
+#### A note about folders
 
 The control files for each site in the examples assume a particular folder structure.  You're welcome to use any folder structure that makes sense to you but if you stick with the one described below then you wont have to change anything in the example control files in order to run them.
 
