@@ -1,6 +1,6 @@
 1. [Home](https://github.com/OzFlux/PyFluxPro/wiki)
 2. [FAQ](https://github.com/OzFlux/PyFluxPro/wiki/Frequently-Asked-Questions)
-3. [Getting started](https://github.com/OzFlux/PyFluxPro/wiki/Getting-started)
+3. [Installing PyFluxPro](https://github.com/OzFlux/PyFluxPro/wiki/Installing-PyFluxPro)
 4. [Overview of PyFluxPro](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro)
    1. [General](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#general)
    2. [Processing Levels](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#processing-levels)
