@@ -1,6 +1,4 @@
-## Getting started
-
-### Installing PyFluxPro
+## Installing PyFluxPro
 
 #### General
 
