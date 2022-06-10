@@ -12,7 +12,7 @@
    1. [General](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#general)
    2. [Processing Levels](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#processing-levels)
    3. [Control Files](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#control-files)
-   4. [Typical Workflow ising PyFluxPro](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#typical-workflow-using-pyfluxpro)
+   4. [Typical Workflow using PyFluxPro](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#typical-workflow-using-pyfluxpro)
    5. [A Note About Time](https://github.com/OzFlux/PyFluxPro/wiki/Overview-of-PyFluxPro#a-note-about-time)
 5. [The PyFluxPro GUI](https://github.com/OzFlux/PyFluxPro/wiki/The-PyFluxPro-GUI)
 6. [Editing control files](https://github.com/OzFlux/PyFluxPro/wiki/Editing-control-files)
