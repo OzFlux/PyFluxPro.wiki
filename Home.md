@@ -38,6 +38,6 @@ Plot of the turbulent fluxes for the Loxton site produced automatically during t
 
 Plot of the Fco2 diagnostics for the Loxton site produced automatically during the L2 processing.
 
-![](images/Home/Loxton_L2_Diagnostics(Fco2).png)
+![](images/Home/Loxton_L2_Diagnostics_Fco2.png)
 
 And many, many more ...
