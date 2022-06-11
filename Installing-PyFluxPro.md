@@ -39,9 +39,7 @@ You can download the installer by following these steps:
 3. Click on the **Download** button at the right hand edge of the screen.
 4. The file will start downloading after a delay of several seconds.
 
-#### Installing
-
-##### Windows
+#### Installing on Windows
 
 Follow these steps to install PyFluxPro:
 
@@ -51,7 +49,7 @@ Follow these steps to install PyFluxPro:
 
 Note that if your computer is administered by an IT section, you may not be able to install PyFluxPro because you don't have full administrator privileges.  Contact your local, friendly IT people for help.
 
-##### macOS
+#### Installing on macOS
 
 Follow these steps to install PyFluxPro:
 
