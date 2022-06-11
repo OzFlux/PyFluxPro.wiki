@@ -8,35 +8,35 @@ You can use the side bar to the right to navigate through this Wiki.  If you hav
 
 And now a taste of the things PyFluxPro can do for you.  Note that all plots were produced by PyFluxPro.
 
-Cumulative NEE, GPP, ER, Precip and ET by year for the Cumberland Plain site.
+Figure 1: Cumulative NEE, GPP, ER, Precip and ET by year for the Cumberland Plain site.
 
 ![](images/Home/AU-Cum_Cumulative_SOLO_2012_2021.png)
 
-Carbon budget for Cumberland Plain for 2012 to 2021 as a time series.
+Figure 2: Carbon budget for Cumberland Plain for 2012 to 2021 as a time series.
 
 ![](images/Home/AU-Cum_CarbonBudget_SOLO_20121019_20210530.png)
 
-Carbon budget for Cumberland Plain for 2012 to 2021 as fingerprints.
+Figure 3: Carbon budget for Cumberland Plain for 2012 to 2021 as fingerprints.
 
 ![](images/Home/AU-Cum_CarbonBudget_SOLO_20121019_20210530_fingerprint.png)
 
-Turbulent fluxes for the Calperum site at L3.  Note that the u\* filter is not applied to Fco2 until L5.  The large gap in early 2014 was caused by a wild fire that damaged the site.
+Figure 4: Turbulent fluxes for the Calperum site at L3.  Note that the u\* filter is not applied to Fco2 until L5.  The large gap in early 2014 was caused by a wild fire that damaged the site.
 
 ![](images/Home/Calperum_Fco2FeFhFm_L3_fingerprint.png)
 
-Cumulative carbon budget for the Calperum site, quantities with the suffix SOLO use a neural network to estimate ER, suffix LT uses the Lloyd-Taylor respiration model and LL uses the Lasslop et al (2010) method.
+Figure 5: Cumulative carbon budget for the Calperum site, quantities with the suffix SOLO use a neural network to estimate ER, suffix LT uses the Lloyd-Taylor respiration model and LL uses the Lasslop et al (2010) method.
 
 ![](images/Home/Calperum_CarbonBudget_cumulative_all_methods.png)
 
-Windroses for the Calperum site.
+Figure 6: Windroses for the Calperum site.
 
 ![](images/Home/Calperum_L3_windrose_all_data.png)
 
-Plot of the turbulent fluxes for the Loxton site produced automatically during the L3 processing.
+Figure 7: Plot of the turbulent fluxes for the Loxton site produced automatically during the L3 processing.
 
 ![](images/Home/Loxton_L3_Turbulentfluxes.png)
 
-Plot of the Fco2 diagnostics for the Loxton site produced automatically during the L2 processing.
+Figure 8: Plot of the Fco2 diagnostics for the Loxton site produced automatically during the L2 processing.
 
 ![](images/Home/Loxton_L2_Diagnostics_Fco2.png)
 
