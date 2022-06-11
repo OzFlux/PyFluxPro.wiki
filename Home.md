@@ -32,4 +32,12 @@ Windroses for the Calperum site.
 
 ![](images/Home/Calperum_L3_windrose_all_data.png)
 
+Plot of the turbulent fluxes for the Loxton site produced automatically during the L3 processing.
+
+![](images/Home/Loxton_L3_Turbulentfluxes.png)
+
+Plot of the Fco2 diagnostics for the Loxton site produced automatically during the L2 processing.
+
+![](images/Home/Loxton_L2_Diagnostics(Fco2).png)
+
 And many, many more ...
