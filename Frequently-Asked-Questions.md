@@ -20,7 +20,7 @@ Here are some of the more common questions asked about PyFluxPro and their answe
    1. L1 - read input data, combine with global and variable metadata and write to a netCDF file
    2. L2 - quality control.
    3. L3 - post-processing.
-   4. L4 - gap filles meteorological data.
+   4. L4 - gap fill meteorological data.
    5. L5 - gap fill fluxes.
    6. L6 - partition NEE into GPP and ER
 6. **Why does every stage have its own control file?**

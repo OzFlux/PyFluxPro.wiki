@@ -2,7 +2,7 @@
 
 ### General
 
-There are example files for 3 OzFlux/TERN Ecosystem Processes sites; Calperum, Cumberland Plain and Loxton.
+There are example files for 3 OzFlux/TERN Ecosystem Processes sites (Calperum, Cumberland Plain and Loxton).  They are available from GitHub, see https://github.com/OzFlux/Examples.git.  See the **Downloading** section later on this page for instructions on how to download the example files.
 
 These files are intended to be used as examples for using PyFluxPro.  Each ZIP file contains all of the files required to complete processing the site data from ingestion (L1) to partitioning (L6), including L1 data files (as Excel workbooks), control files for all levels of processing and alternate data (AWS, ACCESS and ERA5) for gap filing meteorological data at L4.  Each site highlights the different ways that PyFluxPro works.
 
@@ -34,6 +34,7 @@ This is a complex site with several changes in data format over the years.  It i
 
 You can download the example files for a site by following these steps:
 
+1. Go to the Examples repository on GitHub, see https://github.com/OzFlux/Examples.git.
 1. Click on the ZIP file for a site.  GitHub will open a page saying it "can't show files this big".
 2. Click on the **Download** button at the top right corner of the window displaying this message.
 3. The file will start downloading after a delay of several seconds.
