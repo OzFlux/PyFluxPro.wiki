@@ -8,23 +8,27 @@ These files are intended to be used as examples for using PyFluxPro.  Each ZIP f
 
 #### Loxton
 
-This site was an irrigated almond orchard in South Australia, not far from the town of Renmark.  The data period is just less than 1 year but the data is of very high quality and this makes it an excellent example site.
+This site was an irrigated almond orchard in South Australia, not far from the town of Renmark.  The data period is just less than 1 year but the data is of very high quality and this makes it an excellent example site.  The site coordinates are -34.470328, 140.655384.
 
 The eddy covariance system consisted of a CSAT3 sonic anemometer, an Li-7500 infra-red gas analyser (IRGA) and a CR3000 data logger.  The turbulence data was processed using EddyPro to calculate the 30 minute fluxes.  The EddyPro output and biomet data has been assembled into an Excel workbook, Loxton_L1.xls, in the Loxton/Data/Tower folder.  The short period of the Loxton data means that it can be processed in a single block and does not need to be split into individual years.
 
 #### Calperum
 
-This site is over a regenerating mallee ecosystem in South Australia near the town of Renmark.  The site details can be seen at https://www.ozflux.org.au/monitoringsites/calperum/index.html.
+This site is over a regenerating mallee ecosystem in South Australia near the town of Renmark.  The site details can be seen at https://www.ozflux.org.au/monitoringsites/calperum/index.html.  The site coordinates are -34.002060, 140.589120.
 
 The files for this site offer 3 example processing paths:
 
 1. L1 to L3 processing of data for 2016 using the typical OzFlux data path (PFP calculates fluxes from covariances at L3), see the control files in PFP_examples/Calperum/controlfiles/OxFlux and the L1 workbook in PFP_examples/Calperum/Data/OzFlux/2016/.
-2. L1 to L3 processing of data for 2016 using the output from EddyPro (fluxes calculated by EddyPro and read in at L1), see the control files in PFP_examples/Calperum/controlfiles/EddyPro and the L1 workbook in PFP_examples/Calperum/Data/EddyPro/2016/.
-3. L4 to L6 processing of data for 2010 to 2020 using L3 data downloaded from the OzFlux Data Portal (https://data.ozflux.org.au/portal/pub/viewColDetails.jspx?collection.id=1882712&collection.owner.id=703&viewType=anonymous).
+2. L1 to L3 processing of data for 2016 using the output from EddyPro (fluxes calculated by EddyPro and read in at L1), see the control files in PFP_examples/Calperum/controlfiles/EddyPro/ and the L1 workbook in PFP_examples/Calperum/Data/EddyPro/2016/.
+3. L4 to L6 processing of data for 2010 to 2020 using L3 data downloaded from the OzFlux Data Portal (https://data.ozflux.org.au/portal/pub/viewColDetails.jspx?collection.id=1882712&collection.owner.id=703&viewType=anonymous).  See the control files in PFP_examples/Calperum/controlfiles/ and the L3 netCDF files in PFP_examples/Calperum/Data/Tower/.
 
 #### Cumberland Plain
 
+This site is over a patch of remnant native vegetation in Western Sydney close to the Hawkesbury River.  The site details can be seen at https://www.ozflux.org.au/monitoringsites/cumberlandplain/index.html.  The site coordinates are -33.615280, 150.723610.
 
+The files for this site offer an example of processing data originally from a Campbell system in 2014 with a change to a SmartFlux system in October 2018.  Fluxes for the period 2014 to October 2018 were calculated by EddyPro and are read in at L1.  This site also demonstrates the inclusion of a CO2 storage term calculated from measurements of the CO2 concentration at different heights within the canopy.
+
+This is a complex site with several changes in data format over the years.  It is intended to show the ability of PyFluxPro to handle this level of complexity.  This includes using PyFluxPro to handle changes in statistics, for example the Campbell system outputs CO2 variance in mg\^2/m\^6 but the SmartFlux system use mmol\^2/m\^6.  PyFluxPro is able to convert these units to produce a homogeneous time series despite the change in data collection system.
 
 ### Downloading
 
