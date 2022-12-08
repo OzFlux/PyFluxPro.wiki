@@ -10,13 +10,16 @@ To this end, PyFluxPro imposes rules on variable naming, ways of expressing unit
 
 ### Variable names, units etc
 
-The tables in this section give the variable name prefixes, units, long_name and standard_name atrributes for variables used in PyFluxPro.  Some rules:
+The tables in this section give the variable name prefixes, units, long_name and standard_name attributes for variables used in PyFluxPro.  PFP also reserves the use of 3 suffixes to indicate variables that are averages (**_Av**), standard deviations (**_Sd**) and variances (**_Vr**).  The use of suffixes may be deprecated in the future now that the **statistic_type** variable attribute has been introduced.
+
+Some rules:
 
 1. Don't use a defined variable name prefix for a different quantity.
-2. Only use the defined units syntax.  This syntax is **UDUNITS** and **CF** compliant.
-3. Only use the defined long_name and standard_name values.
+2. Don't add anything to a variable name **after** a reserved suffix (e.g. **_Av**, **_Sd** and **_Vr**).
+3. Only use the defined units syntax.  This syntax is **UDUNITS** and **CF** compliant.
+4. Only use the defined long_name and standard_name values.
 
-Not all quantities have defined standard names yet.  Those that don't have been left empty in the table.  Don't define your own!  TERN is submitting a list of proposed standard_names for these quantities to the CF Working Group.
+Not all quantities have defined standard names yet.  Those that don't have been left empty in the table.  **Don't define your own!**  TERN will be submitting a list of proposed standard_names for these quantities to the CF Working Group.
 
 Users **must** follow these rules or PyFluxPro simply will not run.  This is required so that the files produced by PyFluxPro are CF compliant.
 
@@ -100,6 +103,16 @@ Table 2: Variable name prefix, units, long_name and standard_name attributes for
 | Uz_SONIC_Av | m/s      | Vertical wind velocity component, sonic coordinates          |
 | Uz_SONIC_Sd | m/s      | Vertical wind velocity component, sonic coordinates, standard deviation |
 | Uz_SONIC_Vr | m^2/s^2  | Vertical wind velocity component, sonic coordinates, variance |
+
+Reserved suffixes are given in Table 3.
+
+Table 3: Reserved variable name suffixes.  Don't add anything to a variable name after these suffixes.
+
+| **Suffix** | Definition         |
+| ---------- | ------------------ |
+| _Av        | Average            |
+| _Sd        | Standard deviation |
+| _Vr        | Variance           |
 
 
 
