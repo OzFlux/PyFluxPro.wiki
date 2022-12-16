@@ -1,27 +1,60 @@
-## Level 6 - – Partitioning NEE into GPP and ER
-1. Read the Level 5 netCDF4 file; make a copy of the L5 data, ds6 = pfp_io.copy_datastructure(cf, ds5)
-   1. ds6 will be empty (logical false) if an error occurs in copy_datastructure, return from this routine if this is the case
-1. Set some attributes for this level - pfp_utils.UpdateGlobalAttributes(cf, ds6, "L6")
-1. Parse the control file - l6_info = pfp_rp.ParseL6ControlFile(cf, ds6)
-1. Check to see if we have any imports - pfp_gf.ImportSeries(cf, ds6)
-1. Check units of Fc - Fc_list = [label for label in ds6.series.keys() if label[0:2] == "Fc"], pfp_utils.CheckUnits(ds6, Fc_list, "umol/m2/s", convert_units=True)
-1. ER
-   1. Get ER from the observed Fc - pfp_rp.GetERFromFc(cf, ds6)
-      1. Return code will be non-zero if turbulance filter not applied to CO2 flux, if not zero return
-   1. Estimate ER using SOLO - pfp_rp.ERUsingSOLO(main_gui, ds6, l6_info, "ERUsingSOLO")
-   1. Estimate ER using FFNET - pfp_rp.ERUsingFFNET(cf, ds6, l6_info)
-   1. Estimate ER using Lloyd-Taylor - pfp_rp.ERUsingLloydTaylor(cf, ds6, l6_info)
-   1. Estimate ER using Lasslop et al - pfp_rp.ERUsingLasslop(ds6, l6_info)
-   1. Merge the estimates of ER with the observations - pfp_ts.MergeSeriesUsingDict(ds6, l6_info, merge_order="standard")
-1. NEE
-   1. Calculate NEE from Fc and ER - pfp_rp.CalculateNEE(cf, ds6, l6_info)
-   1. Calculate NEP from NEE - pfp_rp.CalculateNEP(cf, ds6)
-1. ET
-   1. Calculate ET from Fe - pfp_rp.CalculateET(ds6)
-1. Partitioning
-   1. Partition NEE into GPP and ER - pfp_rp.PartitionNEE(ds6, l6_info)
-1. Data stats and clean up
-   1. Write the percentage of good data as a variable attribute - pfp_utils.get_coverage_individual(ds6)
-   1. Write the percentage of good data for groups - pfp_utils.get_coverage_groups(ds6)
-   1. Remove intermediate series from the data structure - pfp_ts.RemoveIntermediateSeries(ds6, l6_info)
-   1. Do the L6 summary - pfp_rp.L6_summary(cf, ds6)
+## Level 6 - Partitioning NEE into GPP and ER
+
+### Overview
+
+Level 6, or L6 for short, is the stage where PyFluxPro partitions the net ecosystem exchange (NEE) into ecosystem respiration (ER) and gross primary productivity (GPP).  At L6, PyFluxPro also calculates evapo-transpiration (ET) from the latent heat flux and prepares summaries of the data at daily, monthly and annual time steps.  The summaries are output as both netCDF and Excel files.
+
+As with other processing levels, options for the partitioning process are specified in a control file that can be edited in the PyFluxPro GUI.  Templates for L6 control files are in the PyFluxPro/controlfiles/templates/L6 folder.
+
+The method used by PyFluxPro to partition NEE is as follows:
+
+1. At L3, PyFluxPro will, if requested, add the storage term to Fco2, the turbulent flux of CO2.  The storage term can be;
+   1. Estimated from profile measurements of CO2 concentration outside PyFluxPro and read in at L1 or;
+   2. Estimated by PyFluxPro from the time derivative of the CO2 concentration at the height of the IRGA.
+2. The storage corrected Fco2 is filtered for low turbulence conditions prior to gap filling at L5.
+3. At L6, observed ER is taken to be the nocturnal, u* filtered (done at L5), storage corrected (done at L3 if requested) CO2 flux, Fco2.
+4. A respiration model is trained on this observed ER.  PyFluxPro offers 3 methods for modelling respiration:
+   1. The SOLO neural network.  This method can use an arbitrary set of drivers to predict ER.
+   2. The Lloyd-Taylor method (see Lloyd and Taylor, 199?).  This is similar to the night time method from FluxNet 2015 and uses the air temperature Ta as the driver.
+   3. The Lasslop method (see Lasslop et al, 2010).  This is similar to the day time method from FluxNet 2015 and uses the air temperature Ta as the driver.
+5. The respiration model trained on observed ER is then applied to the gap-filled time series of the driver(s) to predict ER for all time steps in the data set.  The final ER time series is constructed from the observations and the model predictions.
+6. The final NEE time series is constructed from the observations, NEE values from the L5 gap filling during the day and predictions from the L6 ER model during the night.
+7. GPP is then calculated from the NEE and ER time series as;
+   GPP = -1*NEE + ER
+
+Two other quantities are calculated at L6:
+
+1. Net ecosystem productivity (NEP) as;
+   NEP = -1*NEE
+2. Evapo-transpiration (ET) as;
+   ET = Fe/Lv
+   where Lv is the latent heat of vapourisation.
+
+Finally, summaries of the gap filled and partitioned data are calculated at L6 as daily, monthly and annual averages or totals and as cumulative totals over individual years and the whole data set.  The summary data is output in both netCDF files and Excel workbooks.
+
+### Background
+
+
+
+#### Partitioning Methods
+
+##### SOLO Neural Network
+
+
+
+##### Lloyd-Taylor (night time method)
+
+
+
+##### Lasslop (day time method)
+
+
+
+### The L6 Control File
+
+
+
+#### The Files Section
+
+##### Description of the Files section
+
