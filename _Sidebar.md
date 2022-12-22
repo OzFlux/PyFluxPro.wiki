@@ -20,7 +20,7 @@
     1. [Introduction](https://github.com/OzFlux/PyFluxPro/wiki/Variable-names-and-attributes#introduction)
     2. [Variable naming: rules](https://github.com/OzFlux/PyFluxPro/wiki/Variable-names-and-attributes#variable-naming:-rules)
     3. [Variable attributes: units, long_name and standard_name](https://github.com/OzFlux/PyFluxPro/wiki/Variable-names-and-attributes#variable-attributes:-units)
-    4. [Variable attributes: instrument](https://github.com/OzFlux/PyFluxPro/wiki/Variable-names-and-attributes#variable-attributes:-instrument)
+    4. [Variable attributes: instrument](https://github.com/OzFlux/PyFluxPro/wiki/Variable-names-and-attributes#variable-attributes-instrument)
 9. [Quality control flag definitions](https://github.com/OzFlux/PyFluxPro/wiki/QC-Flag-Definitions)
 10. [Level 1](https://github.com/OzFlux/PyFluxPro/wiki/Level-1)
     1. [Overview](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#overview)
