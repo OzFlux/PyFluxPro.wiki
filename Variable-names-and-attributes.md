@@ -157,21 +157,21 @@ Table 4: Instrument type and models known to PyFluxPro.
 
 Table 5: Variables for which the **instrument** attribute must come from Table 4.
 
-| Variable name                 | Description                         | Instrument type                    | Examples         |
-| ----------------------------- | ----------------------------------- | ---------------------------------- | ---------------- |
-| Fco2                          | CO2 flux                            | Sonic anemometers, open-path IRGAs | CSAT3B,Li-7500RS |
-| Fh2o                          | Water vapour flux                   | Sonic anemometers, open-path IRGAs | CSAT3B,Li-7500RS |
-| Fe                            | Latent heat flux                    | Sonic anemometers, open-path IRGAs | CSAT3B,Li-7500RS |
-| Fh                            | Sensible heat flux                  | Sonic anemometers                  | CSAT3B           |
-| Fm                            | Momentum flux                       | Sonic anemometers                  | CSAT3B           |
-| Sco2                          | CO2 flux (storage)                  | Closed-path IRGAs                  | Li-840           |
-| Signal_CO2                    | CO2 signal strength                 | Open-path IRGAs                    | Li-7500RS        |
-| Signal_H2O                    | H2O signal strength                 | Open-path IRGAs                    | Li-7500RS        |
-| UxA, UyA, UzA                 | Covariance of H2O and Ux, Uy and Uz | Sonic anemometers, open-path IRGAs | CSAT3B,Li-7500RS |
-| UxC, UyC, UzC                 | Covariance of CO2 and Ux, Uy and Uz | Sonic anemometers, open-path IRGAs | CSAT3B,Li-7500RS |
-| UxT, UyT, UzT                 | Covariance of Tv and Ux, Uy and Uz  | Sonic anemometers                  | CSAT3B           |
-| UxUy, UxUz, UyUz              | Covariances of Ux, Uy and Uz        | Sonic anemometers                  | CSAT3B           |
-| Any name containing **IRGA**  |                                     | Open-path IRGAs                    | Li-7500RS        |
-| Any name containing **SONIC** |                                     | Sonic anemometers                  | CSAT3B           |
+| Variable name                 | Description                         | Instrument type                              | Examples         |
+| ----------------------------- | ----------------------------------- | -------------------------------------------- | ---------------- |
+| Fco2                          | CO2 flux                            | Sonic anemometers, open or closed-path IRGAs | CSAT3B,Li-7500RS |
+| Fh2o                          | Water vapour flux                   | Sonic anemometers, open or closed-path IRGAs | CSAT3B,Li-7500RS |
+| Fe                            | Latent heat flux                    | Sonic anemometers, open or closed-path IRGAs | CSAT3B,Li-7500RS |
+| Fh                            | Sensible heat flux                  | Sonic anemometers                            | CSAT3B           |
+| Fm                            | Momentum flux                       | Sonic anemometers                            | CSAT3B           |
+| Sco2                          | CO2 flux (storage)                  | Closed-path IRGAs                            | Li-840           |
+| Signal_CO2                    | CO2 signal strength                 | Open or closed-path IRGAs                    | Li-7500RS        |
+| Signal_H2O                    | H2O signal strength                 | Open or closed-path IRGAs                    | Li-7500RS        |
+| UxA, UyA, UzA                 | Covariance of H2O and Ux, Uy and Uz | Sonic anemometers, open or closed-path IRGAs | CSAT3B,Li-7500RS |
+| UxC, UyC, UzC                 | Covariance of CO2 and Ux, Uy and Uz | Sonic anemometers, open or closed-path IRGAs | CSAT3B,Li-7500RS |
+| UxT, UyT, UzT                 | Covariance of Tv and Ux, Uy and Uz  | Sonic anemometers                            | CSAT3B           |
+| UxUy, UxUz, UyUz              | Covariances of Ux, Uy and Uz        | Sonic anemometers                            | CSAT3B           |
+| Any name containing **IRGA**  |                                     | Open or closed-path IRGAs                    | Li-7500RS        |
+| Any name containing **SONIC** |                                     | Sonic anemometers                            | CSAT3B           |
 
 Variables such as the CO2 flux (Fco2), the latent heat flux (Fe), water vapour flux (Fh2o) and their associated covariances (UxA, UyA, UzA, UxC, UyC and UzC) use both a sonic anemometer and an IRGA.  For these variables, the **instrument** attribute has 2 entries separated by a comma, one for the sonic and one for the IRGA e.g. **CSAT3B,Li-7500RS**.  More examples of how to specify the **instrument** attribute can be found in the L1 control files for the Loxton, Calperum and Cumberland Plain example sites, see https://github.com/OzFlux/PFP_examples.git.
