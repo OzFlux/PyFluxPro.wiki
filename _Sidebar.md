@@ -18,6 +18,7 @@
 7. [Editing control files](https://github.com/OzFlux/PyFluxPro/wiki/Editing-control-files)
 8. [Variable names and attributes](https://github.com/OzFlux/PyFluxPro/wiki/Variable-names-and-attributes)
     1. [Introduction](https://github.com/OzFlux/PyFluxPro/wiki/Variable-names-and-attributes#introduction)
+    2. [Variable naming: rules](https://github.com/OzFlux/PyFluxPro/wiki/Variable-names-and-attributes#variable-naming:-rules)
 9. [Quality control flag definitions](https://github.com/OzFlux/PyFluxPro/wiki/QC-Flag-Definitions)
 10. [Level 1](https://github.com/OzFlux/PyFluxPro/wiki/Level-1)
     1. [Overview](https://github.com/OzFlux/PyFluxPro/wiki/Level-1#overview)
