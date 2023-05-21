@@ -4,7 +4,7 @@
 
 There are example files for 3 OzFlux/TERN Ecosystem Processes sites (Calperum, Cumberland Plain and Loxton).  They are available from GitHub, see https://github.com/OzFlux/Examples.git.  See the **Downloading** section later on this page for instructions on how to download the example files.
 
-These files are intended to be used as examples for using PyFluxPro.  Each ZIP file contains all of the files required to complete processing the site data from ingestion (L1) to partitioning (L6), including L1 data files (as Excel workbooks), control files for all levels of processing and alternate data (AWS, ACCESS and ERA5) for gap filing meteorological data at L4.  Each site highlights the different ways that PyFluxPro works.
+These files are intended to be used as examples for using PyFluxPro.  Each folder contains all of the files required to complete processing the site data from ingestion (L1) to partitioning (L6), including L1 data files (as Excel workbooks), control files for all levels of processing and alternate data (AWS, ACCESS and ERA5) for gap filing meteorological data at L4.  Each site highlights the different ways that PyFluxPro works.
 
 #### Loxton
 
@@ -32,12 +32,11 @@ This is a complex site with several changes in data format over the years.  It i
 
 ### Downloading
 
-You can download the example files for a site by following these steps:
+The easiest way to download the example files is to clone this repository using git. This is the same method suggested for installing PyFluxPro. The process is as follows:
 
-1. Go to the Examples repository on GitHub, see https://github.com/OzFlux/Examples.git.
-1. Click on the ZIP file for a site.  GitHub will open a page saying it "can't show files this big".
-2. Click on the **Download** button at the top right corner of the window displaying this message.
-3. The file will start downloading after a delay of several seconds.
+1. Open a command line window or terminal session and use the **cd** (shorthand for "change directory") command to navigate to the directory into which you want to install the example folders. Note that the installation process will create a folder called **Examples** in the directory where the installation is run.
+2. Clone the **Examples** repository by typing **git clone https://github.com/OzFlux/Examples.git** at the command prompt.
+3. This process will create a folder called **Examples** in the current folder. The **Examples** folder itself contains 4 folders, 1 for each example site (**Calperum**, **Cumberland Plain** and **Loxton**) and 1 called **controlfiles**.
 
 #### A note about folders
 
@@ -45,13 +44,13 @@ The control files for each site in the examples assume a particular folder struc
 
 The screenshot below shows the default folder structure used in the example files.
 
-![](images/Using_the_examples/folder_structure.png)
+![](images/Using_the_examples/examples_folder_structure.png?raw=true)
 
 The main points are:
 
-1. The example files for each site are in separate folders under the **PFP_examples** folder.
-2. The **PFP_examples** and **PyFluxPro** folders are at the same level.
-3. Keep your own data and control files separate from both **PFP_examples** and **PyFluxPro**.  In the example shown above, your sites go in the **mySites** folder which is also at the same level as the **PyFluxPro** folder.
+1. The example files for each site are in separate folders under the **Examples** folder.
+2. The **Examples** and **PyFluxPro** folders are at the same level.
+3. Keep your own data and control files separate from both **Examples** and **PyFluxPro**.  In the example shown above, your sites go in the **mySites** folder which is also at the same level as the **PyFluxPro** folder.
 
 If you use the folder structure described above then you can use the example control files with modification.
 
@@ -68,13 +67,11 @@ To run the L1 processing for Loxton, follow these steps:
 
 1. Open a command window (Windows) or a terminal (macOS and Linux), use **cd** to navigate to your PyFluxPro folder and start PyFluxPro by typing:
    1. Windows;
-      1. If you installed PyFluxPro from the single file installer, just type **PyFluxPro** at the command line.
-      2. If you installed PyFluxPro by cloning from the GitHub repository, type **"python PyFluxPro"** at the command line or just **"pfp"**.
+      1. Type **"pfp"** at the command line.
    2. macOS;
-      1. If you installed PyFluxPro by uncompressing the ZIP file, just type **./PyFluxPro** at the command line.
-      2. If you installed PyFluxPro by cloning from the GitHub repository, type **"python3 PyFluxPro"** at the command line or just **"./pfp"**.
+      1. Type **"./pfp"** at the command line.
    3. Linux;
-      1. You know what to do ...
+      1. Don't be cute, you know what to do ...
 2. When the PyFluxPro GUI opens, use the **File/Open** menu option to open the Loxton L1 control file (L1.txt), see the screenshot below;
    ![](images/Using_the_examples/file_open_loxton_l1.png)
 3. Once the Loxton L1 control file has loaded in the GUI, take a few minutes to review its contents.  The PyFluxPro wiki entry on L1 (see https://github.com/OzFlux/PyFluxPro/wiki/Level-1) has a description of the L1 control file contents.  Below is a screenshot of the Loxton L1 control file loaded into the GUI.
