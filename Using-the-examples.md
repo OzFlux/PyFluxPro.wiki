@@ -43,7 +43,7 @@ The easiest way to download the example files is to clone this repository using 
 The control files for each site in the examples assume a particular folder structure.  You're welcome to use any folder structure that makes sense to you but if you stick with the one described below then you wont have to change anything in the example control files in order to run them.
 
 The screenshot below shows the default folder structure used in the example files.
-![](images/Using_the_examples/examples_folder_structure.png)
+   ![](images/Using_the_examples/examples_folder_structure.png)
 The main points are:
 
 1. The example files for each site are in separate folders under the **Examples** folder.
