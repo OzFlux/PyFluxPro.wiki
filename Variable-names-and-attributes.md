@@ -142,12 +142,16 @@ Table 4: Instrument type and models known to PyFluxPro.
 | Sonic anemometers | CSAT3            |
 |                   | CSAT3A           |
 |                   | CSAT3B           |
+|                   | IRGASON          |
+|                   | Windmaster-Pro   |
 | Open-path IRGAs   | Li-7500          |
 |                   | Li-7500A         |
+|                   | Li-7500DS        |
 |                   | Li-7500RS        |
 |                   | EC150            |
 |                   | IRGASON          |
 | Closed-path IRGAs | Li-7200          |
+|                   | Li-7200DS        |
 |                   | Li-7200RS        |
 |                   | Li-830           |
 |                   | Li-840           |
