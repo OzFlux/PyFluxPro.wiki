@@ -143,10 +143,10 @@ Table 4: Instrument type and models known to PyFluxPro.
 |                   | CSAT3A           |
 |                   | CSAT3B           |
 |                   | IRGASON          |
-|                   | Windmaster       |
-|                   | Windmaster Pro   |
-|                   | Windmaster RA    |
-|                   | Windmaster HS    |
+|                   | WindMaster       |
+|                   | WindMaster Pro   |
+|                   | WindMaster RA    |
+|                   | WindMaster HS    |
 |                   | R3-50            |
 |                   | R3-100           |
 |                   | HS-50            |
