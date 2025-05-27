@@ -54,6 +54,10 @@ Table 2: Definition of QC flag values for Level 4.
 | 502  | Fco2 masked by turbulence filter (flag only used in intermediate variable Fco2_filtered) |
 | 510  | Flux gap filled using SOLO neural network (windowed)         |
 | 520  | Flux gap filled using SOLO neural network (long gaps)        |
+| 530  | Reserved                                                     |
+| 540  | Reserved                                                     |
+| 550  | Reserved                                                     |
+| 560  | Reserved                                                     |
 | 570  | Flux gap filled using Marginal Distribution Sampling (MDS)   |
 
 Table 3: Definition of QC flag values for Level 5.
