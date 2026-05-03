@@ -2,7 +2,7 @@
 
 ### General
 
-There are example files for 3 OzFlux/TERN Ecosystem Processes sites (Calperum, Cumberland Plain and Loxton).  They are available from GitHub, see https://github.com/OzFlux/Examples.git.  See the **Downloading** section later on this page for instructions on how to download the example files.
+There are example files for 3 OzFlux/TERN Ecosystem Processes sites (Calperum, Cumberland Plain and Loxton).  They are available from GitHub, see https://github.com/ternaustralia/pfp_examples.git.  See the **Downloading** section later on this page for instructions on how to download the example files.
 
 These files are intended to be used as examples for using PyFluxPro.  Each folder contains all of the files required to complete processing the site data from ingestion (L1) to partitioning (L6), including L1 data files (as Excel workbooks), control files for all levels of processing and alternate data (AWS, ACCESS and ERA5) for gap filing meteorological data at L4.  Each site highlights the different ways that PyFluxPro works.
 
@@ -35,7 +35,7 @@ This is a complex site with several changes in data format over the years.  It i
 The easiest way to download the example files is to clone this repository using git. This is the same method suggested for installing PyFluxPro. The process is as follows:
 
 1. Open a command line window or terminal session and use the **cd** (shorthand for "change directory") command to navigate to the directory into which you want to install the example folders. Note that the installation process will create a folder called **Examples** in the directory where the installation is run.
-2. Clone the **Examples** repository by typing **git clone https://github.com/OzFlux/Examples.git** at the command prompt.
+2. Clone the **Examples** repository by typing "**git clone https://github.com/ternaustralia/pfp_examples.git Examples**" at the command prompt. You need to include **Examples** after the repository URL so that the **pfp_examples** repository is cloned into a folder called **Examples** on your local computer.
 3. This process will create a folder called **Examples** in the current folder. The **Examples** folder itself contains 4 folders, 1 for each example site (**Calperum**, **Cumberland Plain** and **Loxton**) and 1 called **controlfiles**.
 
 #### A note about folders
@@ -74,7 +74,7 @@ To run the L1 processing for Loxton, follow these steps:
       1. Don't be cute, you know what to do ...
 2. When the PyFluxPro GUI opens, use the **File/Open** menu option to open the Loxton L1 control file (L1.txt), see the screenshot below;
    ![](images/Using_the_examples/file_open_loxton_l1.png)
-3. Once the Loxton L1 control file has loaded in the GUI, take a few minutes to review its contents.  The PyFluxPro wiki entry on L1 (see https://github.com/OzFlux/PyFluxPro/wiki/Level-1) has a description of the L1 control file contents.  Below is a screenshot of the Loxton L1 control file loaded into the GUI.
+3. Once the Loxton L1 control file has loaded in the GUI, take a few minutes to review its contents.  The PyFluxPro wiki entry on L1 (see https://github.com/ternaustralia/PyFluxPro/wiki/Level-1) has a description of the L1 control file contents.  Below is a screenshot of the Loxton L1 control file loaded into the GUI.
    ![](images/Using_the_examples/loxton_l1_open_in_gui.png)
 4. If you have followed the folder structure suggested above then this control file will run without changes.  If you have used a different folder structure, you will need to change the **file_path** entry in the **Files** section so that is refers to the folder containing the Loxton L1 workbook.  A right click on the **file_path** entry (in the **Value** column) will allow you to browse to the appropriate folder.
 5. To run the L1 processing for Loxton, use the **Run/Current** menu option, see below:
@@ -84,4 +84,4 @@ To run the L1 processing for Loxton, follow these steps:
 
 That's it, you're all done for Loxton L1.  Now try the same process for Loxton L2 to L3.  Then try **Utilities/Climatology** and **Utilities/u* threshold/CPD (McHugh)** to run the climatology (needed for L4) and the CPD u* threshold detection routine (needed for L5).  Then run L4 to L6.  Try the other example sites, they all do something different that displays the various features of PyFlyxPro.
 
-The PyFluxPro Wiki, see https://github.com/OzFlux/PyFluxPro/wiki, has more information on the processing.
+The PyFluxPro Wiki, see https://github.com/ternaustralia/PyFluxPro/wiki, has more information on the processing.

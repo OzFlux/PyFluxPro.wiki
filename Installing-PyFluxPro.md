@@ -1,66 +1,5 @@
 ## Installing PyFluxPro
 
-### General
-
-There are 2 ways to install PyFluxPro:
-
-1. Using the single file installers available from https://github.com/OzFlux/Installers.git.
-2. Installing directly from the PyFluxPro repository on GitHub, see https://github.com/OzFlux/PyFluxPro.git.
-
-Installation using the single file installers is only available for Windows and macOS.  If you're using Linux then you'll have to install from the GitHub repository.
-
-There are advantages and disadvantages to both methods of installing:
-
-1. Single file installers;
-   1. Advantages;
-      1. Convenient, no need to install any other software.
-   2. Disadvantages;
-      1. May have problems installing on macOS due to its security policy.
-      2. May not be the latest version.
-      3. You can't hack it to make it do what you want.
-2. GitHub repository;
-   1. Advantages;
-      1. May avoid security issues especially on macOS.
-      2. Always gets the latest version and is easy to update.
-      3. You can hack it to do what you want.
-   2. Disadvantages;
-      1. Requires installation of **Python** and **git**.
-
-### Single File Installers
-
-The single file installers are available from https://github.com/OzFlux/Installers.git.
-
-#### Downloading
-
-You can download the installer by following these steps:
-
-1. Click on the folder for your operating system.
-2. Click on the installer file. Choose the file with the highest version number to get the latest version.
-3. Click on the **Download** button at the right hand edge of the screen.
-4. The file will start downloading after a delay of several seconds.
-
-#### Installing on Windows
-
-Follow these steps to install PyFluxPro:
-
-1. Navigate to the folder containing the downloaded installer, this will usually be your local **Downloads** folder.
-2. Run the installer by double clicking on the installer file.
-3. Accept the defaults.
-
-Note that if your computer is administered by an IT section, you may not be able to install PyFluxPro because you don't have full administrator privileges.  Contact your local, friendly IT people for help.
-
-#### Installing on macOS
-
-Follow these steps to install PyFluxPro:
-
-1. Navigate to the folder containing the downloaded installer, this will usually be your local **Downloads** folder.
-2. Uncompress the ZIP file by double clicking on the installer file.  Note that some configurations of macOS will do this automatically when the file is downloaded.
-3. Uncompressing the ZIP file will create a folder called PyFluxPro, move that folder to where you PyFluxPro e.g. Users/\<username>/PyFluxPro.
-4. The first time you try to run PyFluxPro, macOS may refuse to allow it to start because macOS has been unable to check PyFluxPro for malicious software.  If this happens, go to **System Preferences**, select **Security & Privacy** and under the **General** tab there should be a message about Python.  Click the **Allow anyway** button to allow PyFluxPro to run.
-   **NOTE**: Starting with Monterey, macOS will not run programs unless they have been notarised.  If you keep getting error messages when you try and run PyFluxPro then this is the likely cause.  There is a work around for this problem which we can discuss at the workshop.
-
-Note that if your computer is administered by an IT section, you may not be able to install PyFluxPro because you don't have full administrator privileges.  Contact your local, friendly IT people for help.
-
 ### Installing from GitHub
 
 There are 4 steps to installing PyFluxPro from the GitHub repository:
@@ -104,7 +43,7 @@ PyFluxPro is easily installed using the **git** version control software. This p
 To install PyFluxPro using **git**, follow these steps:
 
 1. Open a command line window or terminal session and use the **cd** (shorthand for "change directory") command to navigate to the directory into which you want to install PyFluxPro. Note that the installation process will create a subdirectory called **PyFluxPro** in the directory where the installation is run.
-1. Clone the PyFluxPro repository by typing **git clone https://github.com/OzFlux/PyFluxPro.git** at the command prompt.
+1. Clone the PyFluxPro repository by typing **git clone https://github.com/ternaustralia/PyFluxPro.git** at the command prompt.
 1. PyFluxPro is now installed but needs a Python virtual environment to be created with the required packages before it can be used.
 
 #### Creating the PyFluxPro virtual environment
