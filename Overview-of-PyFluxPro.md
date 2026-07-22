@@ -29,7 +29,7 @@ Detailed explanations of the control files and how to edit them are given in the
 
 ### Typical Workflow using PyFluxPro
 
-PyFluxPro is designed to be very flexible so there are a large number of possible data paths through the application.  Here we describe the most typical data path and the one used by the example files, see https://github.com/OzFlux/PyFluxPro/wiki/Using-the-Examples.  The diagram below shows the basic workflow and is taken from the PowerPoint presentation **An_Introduction_to_PyFluxPro.pptx** in the PyFluxPro/docs folder.
+PyFluxPro is designed to be very flexible so there are a large number of possible data paths through the application.  Here we describe the most typical data path and the one used by the example files, see https://github.com/ternaustralia/PyFluxPro/wiki/Using-the-Examples.  The diagram below shows the basic workflow and is taken from the PowerPoint presentation **An_Introduction_to_PyFluxPro.pptx** in the PyFluxPro/docs folder.
 
 ![](images/Overview_of_PyFluxPro/PyFluxPro_basic_workflow.png)
 
@@ -63,12 +63,12 @@ The typical steps in moving between L3 and L4 involve:
 
 Processing from L4 to L6 is relatively straightforward:
 
-1. L4 is designed to fill gaps in the meteorological data from the flux tower, see https://github.com/OzFlux/PyFluxPro/wiki/Level-4 for details.  This is a necessary prerequisite to gap filling the fluxes at L5 since that process depends on having no gaps in the meteorological data.  To fill the gaps in the meteorological data we can use;
+1. L4 is designed to fill gaps in the meteorological data from the flux tower, see https://github.com/ternaustralia/PyFluxPro/wiki/Level-4 for details.  This is a necessary prerequisite to gap filling the fluxes at L5 since that process depends on having no gaps in the meteorological data.  To fill the gaps in the meteorological data we can use;
    1. Climatological data for the site calculated from the **Utilities/Climatology** step above.
    2. Automatic weather station (AWS) data.
    3. Numerical weather prediction (NWP) models.
    4. Global reanalysis products such as ERA5.
-2. L5 is designed to fill gaps in the fluxes from the flux tower, see https://github.com/OzFlux/PyFluxPro/wiki/Level-5.  This is necessary to produce budgets of carbon (NEE) and water exchange at the site.  PyFluxPro offers 3 strategies for filling gaps in the flux data:
+2. L5 is designed to fill gaps in the fluxes from the flux tower, see https://github.com/ternaustralia/PyFluxPro/wiki/Level-5.  This is necessary to produce budgets of carbon (NEE) and water exchange at the site.  PyFluxPro offers 3 strategies for filling gaps in the flux data:
    1. A neural network (SOLO) optimised to fill gaps less than ~14 days (short gaps) using primarily site data.
    2. Marginal Distribution Sampling (MDS) as described in Reichstein et al and used for the FluxNet 2015 synthesis.
    3. A neural network (SOLO) optimised to fill gaps longer than ~14 days (long gaps) using data from remote sensing e.g. MODIS.
