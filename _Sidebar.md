@@ -74,5 +74,5 @@
     5. [Output from Running L5](https://github.com/OzFlux/PyFluxPro/wiki/Level-5#output-from-running-l5)
 15. [Level 6](https://github.com/OzFlux/PyFluxPro/wiki/Level-6)
     1. [Overview](https://github.com/OzFlux/PyFluxPro/wiki/Level-6#overview)
-    2. [Background]((https://github.com/OzFlux/PyFluxPro/wiki/Level-6#background))
+    2. [Background](https://github.com/OzFlux/PyFluxPro/wiki/Level-6#background)
 
