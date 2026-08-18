@@ -61,7 +61,7 @@ The partitioning of NEE then proceeds as follows:
 
 There are a number of subtle points arising from the partitioning approaches:
 
-1. Eddy covariance is an inherently noisy measurement technique and this means that some day time observations of NEE will be positive and some nocturnal observations of NEE will be positive.
+1. Eddy covariance is an inherently noisy measurement technique and this means that some day time observations of NEE will be positive and some nocturnal observations of NEE (assumed to be ER) will be positive.
    1. PyFluxPro assumes that negative NEE values at night (assumed to be ER) or positive values of NEE during the day are purely the result of random error in the observations.
    2. PyFluxPro does not remove negative NEE (or ER) values at night or positive NEE values during the day on the basis that doing so removes 1 half of the random noise distribution in NEE and so leads to bias by retaining the other half of the random noise distribution that happens to conform to our mental picture of how NEE (and ER) should behave.
 
